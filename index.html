@@ -1,567 +1,166 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AM-Tool Repository</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <style>
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background: #0b0e14;
-            color: #e8edf5;
-            padding: 2rem 1.5rem;
-            min-height: 100vh;
-        }
-        .container { max-width: 1200px; margin: 0 auto; }
-
-        /* ===== HEADER ===== */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .header-left .logo {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(167,139,250,0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            overflow: hidden;
-        }
-        .header-left .logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .header-left h1 {
-            font-size: 1.8rem;
-            background: linear-gradient(135deg, #a78bfa, #60a5fa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .header-left .sub { font-size:0.85rem; color:#8899b0; -webkit-text-fill-color:#8899b0; }
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .header-right .badge {
-            background: rgba(167,139,250,0.15);
-            border:1px solid rgba(167,139,250,0.2);
-            padding:0.3rem 0.9rem;
-            border-radius:20px;
-            font-size:0.75rem;
-            color:#a78bfa;
-        }
-        /* Nút toggle changelog của web (ngay cạnh badge) */
-        .btn-toggle-changelog {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.08);
-            color: #8899b0;
-            padding: 0.3rem 0.9rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .btn-toggle-changelog:hover {
-            background: rgba(255,255,255,0.1);
-            color: #e8edf5;
-        }
-        .btn-toggle-changelog i {
-            font-size: 0.7rem;
-        }
-
-        /* ===== TOOLS GRID ===== */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px,1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .tool-card {
-            background: rgba(20,28,40,0.7);
-            backdrop-filter: blur(12px);
-            border:1px solid rgba(255,255,255,0.06);
-            border-radius:18px;
-            padding:1.5rem;
-            transition: all 0.3s;
-            position:relative;
-            overflow:hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .tool-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(167,139,250,0.2);
-            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
-        }
-        .tool-card::before {
-            content:'';
-            position:absolute;
-            top:0; left:0; right:0; height:2px;
-            background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399);
-            opacity:0;
-            transition:opacity 0.3s;
-        }
-        .tool-card:hover::before { opacity:1; }
-        .tool-header {
-            display:flex;
-            align-items:center;
-            gap:1rem;
-            margin-bottom:0.5rem;
-        }
-        .tool-avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            background: rgba(255,255,255,0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .tool-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .tool-name-group { flex:1; min-width:0; }
-        .tool-name {
-            font-size:1.25rem;
-            font-weight:600;
-            color:#f0f4fa;
-        }
-        .tool-id {
-            font-size:0.7rem;
-            color:#5a6f88;
-            font-family:monospace;
-            background:rgba(255,255,255,0.04);
-            padding:0.1rem 0.5rem;
-            border-radius:4px;
-            display:inline-block;
-            margin-top:0.1rem;
-        }
-        .tool-description {
-            color:#b0c4db;
-            font-size:0.92rem;
-            line-height:1.6;
-            margin:0.3rem 0 0.8rem 0;
-            flex:1;
-        }
-        .tool-meta {
-            display:flex;
-            gap:1rem;
-            font-size:0.75rem;
-            color:#5a6f88;
-            margin-bottom:1rem;
-            flex-wrap:wrap;
-        }
-        .tool-meta i { margin-right:0.2rem; }
-        .tool-size {
-            color: #60a5fa;
-            font-weight:500;
-        }
-        .btn-detail {
-            display:inline-flex;
-            align-items:center;
-            gap:0.5rem;
-            padding:0.5rem 1.2rem;
-            border-radius:10px;
-            font-weight:600;
-            font-size:0.85rem;
-            background: linear-gradient(135deg, #7c3aed, #4f46e5);
-            color:#fff;
-            border:none;
-            cursor:pointer;
-            text-decoration:none;
-            transition: all 0.25s;
-            justify-content:center;
-        }
-        .btn-detail:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(124,58,237,0.35); }
-
-        /* ===== CHANGELOG WEB (Accordion) ===== */
-        .changelog-web-wrapper {
-            margin-top: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        .changelog-web-content {
-            background: rgba(20,28,40,0.5);
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.06);
-            padding: 1rem 1.5rem;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.3s ease, opacity 0.3s ease;
-            opacity: 0;
-            padding: 0 1.5rem;
-        }
-        .changelog-web-content.open {
-            max-height: 800px;
-            opacity: 1;
-            padding: 1rem 1.5rem;
-        }
-        .changelog-web-content h3 {
-            font-size: 0.9rem;
-            color: #8899b0;
-            margin-bottom: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-        .changelog-item {
-            margin-bottom: 0.8rem;
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 10px;
-            overflow: hidden;
-            background: rgba(0,0,0,0.2);
-        }
-        .changelog-header {
-            width: 100%;
-            padding: 0.6rem 1rem;
-            background: transparent;
-            border: none;
-            color: #e8edf5;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-            text-align: left;
-        }
-        .changelog-header:hover {
-            background: rgba(255,255,255,0.05);
-        }
-        .changelog-header .version-badge {
-            background: rgba(167,139,250,0.15);
-            color: #a78bfa;
-            padding: 0.15rem 0.6rem;
-            border-radius: 12px;
-            font-size: 0.65rem;
-            font-weight: 500;
-        }
-        .changelog-header .toggle-icon {
-            transition: transform 0.3s;
-            font-size: 0.7rem;
-            color: #8899b0;
-        }
-        .changelog-header .toggle-icon.open {
-            transform: rotate(180deg);
-        }
-        .changelog-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-            padding: 0 1rem;
-        }
-        .changelog-body.open {
-            max-height: 300px;
-            padding: 0.3rem 1rem 0.8rem 1rem;
-        }
-        .changelog-body ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .changelog-body ul li {
-            padding: 0.2rem 0 0.2rem 1.3rem;
-            position: relative;
-            color: #b8cce0;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-        }
-        .changelog-body ul li:last-child { border-bottom: none; }
-        .changelog-body ul li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: #60a5fa;
-        }
-        .changelog-empty {
-            color: #5a6f88;
-            font-style: italic;
-            padding: 0.5rem 0;
-            font-size: 0.85rem;
-        }
-
-        /* ===== FOOTER ===== */
-        .footer {
-            margin-top:2rem;
-            padding-top:1.5rem;
-            border-top:1px solid rgba(255,255,255,0.04);
-            text-align:center;
-            font-size:0.8rem;
-            color:#3b4a5e;
-        }
-        .loading-shimmer {
-            display:inline-block;
-            width:60px;
-            height:1em;
-            background: linear-gradient(90deg, #3b4a5e 25%, #5a6f88 50%, #3b4a5e 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-            border-radius:4px;
-            vertical-align:middle;
-        }
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
-        .notice {
-            background:rgba(251,191,36,0.1);
-            border:1px solid #fbbf24;
-            border-radius:12px;
-            padding:0.8rem 1.2rem;
-            margin-bottom:1.5rem;
-            color:#fbbf24;
-            text-align:center;
-            grid-column:1/-1;
-        }
-        @media (max-width:768px) {
-            body { padding:1rem; }
-            .header { flex-direction:column; align-items:flex-start; }
-            .tools-grid { grid-template-columns:1fr; }
-            .header-right { width:100%; justify-content:flex-start; flex-wrap:wrap; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tin 12 — Giữa học kì 1</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/lessons.js"></script>
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/labs.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
-<div class="container">
-
-    <!-- HEADER -->
-    <header class="header">
-        <div class="header-left">
-            <div class="logo">
-                <!-- Thay bằng ảnh logo: <img src="images/logo-dark.png" alt="Logo"> -->
-                <img src="images/logo-dark.png" alt="Logo">
-            </div>
-            <div>
-                <h1>AM-Tool Repository</h1>
-                <span class="sub">· GitHub Pages</span>
-            </div>
-        </div>
-        <div class="header-right">
-            <span class="badge"><i class="fas fa-database"></i> <span id="toolCount">0</span> tools</span>
-            <button class="btn-toggle-changelog" id="toggleWebChangelog">
-                <i class="fas fa-history"></i> Cập nhật <i class="fas fa-chevron-down" id="webChangelogIcon" style="font-size:0.6rem;"></i>
-            </button>
-        </div>
+  <div class="app-shell">
+    <header class="mobile-header">
+      <button type="button" class="icon-btn" id="menu-toggle" aria-label="Mở danh mục">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-title">Ôn Tin 12 · Giữa kì 1</div>
+      <span class="mobile-progress" id="mobile-progress-text">0%</span>
     </header>
 
-    <!-- DANH SÁCH TOOL -->
-    <div class="tools-grid" id="toolsGrid"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-    <!-- CHANGELOG CỦA WEB (ẩn/hiện khi bấm nút) -->
-    <div class="changelog-web-wrapper">
-        <div class="changelog-web-content" id="webChangelogContent">
-            <h3><i class="fas fa-list-ul"></i> Lịch sử cập nhật</h3>
-            <div id="webChangelogContainer">
-                <!-- JS sẽ render -->
-            </div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">12</div>
+        <div class="brand-info">
+          <div class="brand-name">Ôn Tin 12</div>
+          <div class="brand-sub">Giữa kì 1 · Bài 6 – 11</div>
         </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Điều hướng chính">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Tổng quan</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="theory">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Lý thuyết</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="quiz">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Trắc nghiệm</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="practice">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Thực hành HTML</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="exam">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <polyline points="12 9 12 13 15 15"></polyline>
+            <line x1="9" y1="2" x2="15" y2="2"></line>
+          </svg>
+          <span>Thi thử</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="mistakes">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Câu làm sai</span>
+          <span class="nav-badge hidden" id="wrong-count-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-summary">
+          <div class="progress-summary-head">
+            <span>Tiến độ ôn tập</span>
+            <strong id="sidebar-progress-pct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebar-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-subtle btn-block" id="open-backup-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Sao lưu / Khôi phục</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content"></main>
+  </div>
+
+  <div class="modal-overlay hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="backup-modal-title">Sao lưu và khôi phục tiến độ</h2>
+        <button type="button" class="icon-btn" id="close-backup-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">Tiến độ học, câu làm sai, bài thực hành và lịch sử thi thử được lưu trên trình duyệt này. Bạn có thể xuất thành tệp JSON để sao lưu hoặc chuyển sang máy khác.</p>
+        <div class="modal-actions-stack">
+          <button type="button" class="btn btn-primary" id="export-backup-btn">Tải tệp sao lưu (.json)</button>
+          <label class="btn btn-outline file-label">
+            <span>Khôi phục từ tệp (.json)</span>
+            <input type="file" id="import-backup-input" class="sr-only" accept=".json,application/json">
+          </label>
+        </div>
+        <div class="backup-status hidden" id="backup-status"></div>
+        <hr class="divider">
+        <div class="danger-zone">
+          <div>
+            <strong>Xoá dữ liệu học tập</strong>
+            <p class="muted-text small-text">Đưa toàn bộ tiến độ, nháp code và lịch sử thi về ban đầu.</p>
+          </div>
+          <button type="button" class="btn btn-danger-outline" id="reset-progress-btn">Xoá toàn bộ</button>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <footer class="footer">
-        <p><i class="fas fa-ghost"></i> AM-Tool Repository &mdash; Dữ liệu từ <code>tools.json</code> &amp; <code>changelog.json</code></p>
-    </footer>
-</div>
-
-<script>
-    (function() {
-        const grid = document.getElementById('toolsGrid');
-        const countSpan = document.getElementById('toolCount');
-        const webChangelogContainer = document.getElementById('webChangelogContainer');
-        const toggleBtn = document.getElementById('toggleWebChangelog');
-        const webChangelogContent = document.getElementById('webChangelogContent');
-        const webIcon = document.getElementById('webChangelogIcon');
-
-        // ----- TOGGLE CHANGELOG WEB -----
-        let webChangelogOpen = false;
-        toggleBtn.addEventListener('click', function() {
-            webChangelogOpen = !webChangelogOpen;
-            webChangelogContent.classList.toggle('open', webChangelogOpen);
-            webIcon.classList.toggle('open', webChangelogOpen);
-            webIcon.style.transform = webChangelogOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-        });
-
-        // ----- HÀM LẤY KÍCH THƯỚC FILE -----
-        function getFileSize(url) {
-            return fetch(url, { method: 'HEAD' })
-                .then(res => {
-                    if (!res.ok) throw new Error('File not found');
-                    const size = res.headers.get('content-length');
-                    if (size) {
-                        const bytes = parseInt(size, 10);
-                        return formatSize(bytes);
-                    }
-                    return null;
-                })
-                .catch(() => null);
-        }
-        function formatSize(bytes) {
-            if (bytes < 1024) return bytes + ' B';
-            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
-            if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB';
-            return (bytes / 1073741824).toFixed(2) + ' GB';
-        }
-
-        // ----- RENDER DANH SÁCH TOOL -----
-        function renderTools(toolsData) {
-            const tools = toolsData.tools || [];
-            countSpan.textContent = tools.length;
-            if (tools.length === 0) {
-                grid.innerHTML = `<div style="text-align:center;padding:3rem;color:#5a6f88;">Chưa có tool nào.</div>`;
-                return;
-            }
-
-            let html = '';
-            tools.forEach((tool, index) => {
-                const latest = tool.versions[0] || {};
-                const fileUrl = `tools/${tool.id}/${latest.downloadFile || ''}`;
-                // Ảnh đại diện: nếu có ảnh thì dùng, không thì dùng emoji
-                const avatarHtml = tool.image
-                    ? `<img src="${tool.image}" alt="${tool.name}" onerror="this.parentElement.innerHTML='${tool.icon || '🔧'}'">`
-                    : tool.icon || '🔧';
-
-                html += `
-                    <div class="tool-card">
-                        <div class="tool-header">
-                            <div class="tool-avatar">${avatarHtml}</div>
-                            <div class="tool-name-group">
-                                <div class="tool-name">${tool.name}</div>
-                                <div class="tool-id">${tool.id}</div>
-                            </div>
-                        </div>
-                        <div class="tool-description">${tool.description}</div>
-                        <div class="tool-meta">
-                            <span><i class="fas fa-folder"></i> ${tool.category || 'General'}</span>
-                            <span><i class="fas fa-user"></i> ${tool.author || 'unknown'}</span>
-                            <span><i class="fas fa-calendar-alt"></i> ${latest.date || 'N/A'}</span>
-                            <span class="tool-size" id="size_${index}"><i class="fas fa-weight-hanging"></i> <span class="loading-shimmer"></span></span>
-                        </div>
-                        <a class="btn-detail" href="detail.html?id=${tool.id}">
-                            <i class="fas fa-info-circle"></i> Chi tiết & tải về
-                        </a>
-                    </div>
-                `;
-            });
-            grid.innerHTML = html;
-
-            // Lấy kích thước file
-            tools.forEach((tool, index) => {
-                const latest = tool.versions[0];
-                if (!latest || !latest.downloadFile) return;
-                const fileUrl = `tools/${tool.id}/${latest.downloadFile}`;
-                const sizeEl = document.getElementById(`size_${index}`);
-                if (!sizeEl) return;
-                getFileSize(fileUrl).then(sizeStr => {
-                    if (sizeStr) {
-                        sizeEl.innerHTML = `<i class="fas fa-weight-hanging"></i> ${sizeStr}`;
-                    } else {
-                        sizeEl.innerHTML = `<i class="fas fa-weight-hanging"></i> ? (không tìm thấy)`;
-                        sizeEl.style.color = '#fb7185';
-                    }
-                });
-            });
-        }
-
-        // ----- RENDER CHANGELOG WEB (Accordion) -----
-        function renderWebChangelog(updates) {
-            if (!updates || updates.length === 0) {
-                webChangelogContainer.innerHTML = `<div class="changelog-empty">Chưa có cập nhật nào.</div>`;
-                return;
-            }
-            let html = '';
-            updates.forEach((item, index) => {
-                const isFirst = index === 0;
-                html += `
-                    <div class="changelog-item">
-                        <button class="changelog-header" onclick="toggleChangelog(this)" aria-expanded="${isFirst}">
-                            <span>
-                                <span class="version-badge">${item.version}</span>
-                                ${item.title || ''}
-                                <span style="font-size:0.7rem;color:#5a6f88;margin-left:0.5rem;">${item.date || ''}</span>
-                            </span>
-                            <i class="fas fa-chevron-down toggle-icon ${isFirst ? 'open' : ''}"></i>
-                        </button>
-                        <div class="changelog-body ${isFirst ? 'open' : ''}">
-                            <ul>
-                                ${(item.changes || []).map(change => `<li>${change}</li>`).join('')}
-                            </ul>
-                        </div>
-                    </div>
-                `;
-            });
-            webChangelogContainer.innerHTML = html;
-        }
-
-        // Hàm toggle (global)
-        window.toggleChangelog = function(btn) {
-            const body = btn.nextElementSibling;
-            const icon = btn.querySelector('.toggle-icon');
-            body.classList.toggle('open');
-            icon.classList.toggle('open');
-            btn.setAttribute('aria-expanded', body.classList.contains('open'));
-        };
-
-        // ----- FETCH DỮ LIỆU -----
-        Promise.all([
-            fetch('tools.json').then(res => res.ok ? res.json() : Promise.reject('tools.json')),
-            fetch('changelog.json').then(res => res.ok ? res.json() : Promise.reject('changelog.json'))
-        ])
-        .then(([toolsData, changelogData]) => {
-            renderTools(toolsData);
-            renderWebChangelog(changelogData.updates || []);
-        })
-        .catch(err => {
-            console.warn('Lỗi tải dữ liệu, dùng fallback:', err);
-            // Fallback tools (1 tool)
-            const fallbackTools = {
-                tools: [{
-                    id: "GSAutoClicker-Rework",
-                    name: "GS AutoClicker Rework",
-                    icon: "🖱️",
-                    description: "Công cụ tự động click chuột.",
-                    category: "Utility",
-                    author: "KHACK54321",
-                    versions: [
-                        { version: "1.0.0", tag: "stable", date: "2025-01-20", downloadFile: "gsautoclicker-rework.zip", changes: ["🎨 Giao diện mới"] }
-                    ]
-                }]
-            };
-            renderTools(fallbackTools);
-            renderWebChangelog([
-                { version: "1.0.0", date: "2025-02-15", title: "Phát hành AM-Tool Repository 1.0.0", changes: ["🎉 Ra mắt trang web"] }
-            ]);
-            // Hiện thông báo
-            const notice = document.createElement('div');
-            notice.className = 'notice';
-            notice.innerHTML = `<i class="fas fa-triangle-exclamation"></i> Không tìm thấy file JSON. Đang dùng dữ liệu mẫu.`;
-            document.querySelector('.container').insertBefore(notice, document.querySelector('.tools-grid'));
-        });
-    })();
-</script>
+  <div class="modal-overlay hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h2 id="confirm-modal-title">Xác nhận</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message"></p>
+        <div class="modal-footer-row">
+          <button type="button" class="btn btn-outline" id="confirm-cancel-btn">Quay lại</button>
+          <button type="button" class="btn btn-primary" id="confirm-ok-btn">Đồng ý</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
