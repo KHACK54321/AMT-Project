@@ -706,6 +706,118 @@ window.OnTin = window.OnTin || {};
           }
         }
       ]
+    },
+    {
+      id: 'lab-9-3',
+      lessonId: 'bai-9',
+      code: '9.3',
+      title: 'Bảng tổng hợp cuối kì 1 có rowspan & colspan',
+      description: 'Xây dựng bảng tổng hợp điểm cuối kì 1 có: thẻ <caption> nằm trong <table>, đường viền (border="1" hoặc style="border:..."), sử dụng <thead> và <tbody>, có ít nhất 1 ô tiêu đề <th> dùng rowspan="2" và 1 ô tiêu đề <th> dùng colspan="2" (hoặc lớn hơn), cùng ít nhất 1 hàng dữ liệu <td> trong <tbody>.',
+      starterCode: '<table border="1" style="width:90%;border-collapse:collapse">\n  <tr>\n    <th>Tổ</th>\n    <th>Tin học</th>\n    <th>Toán</th>\n  </tr>\n  <tr>\n    <td>Tổ 1</td>\n    <td>9.0</td>\n    <td>8.5</td>\n  </tr>\n</table>',
+      solutionCode: '<table border="1" style="width:90%;border-collapse:collapse">\n  <caption>Tổng hợp điểm cuối kì 1</caption>\n  <thead>\n    <tr>\n      <th rowspan="2">Tổ</th>\n      <th colspan="2">Điểm trung bình</th>\n    </tr>\n    <tr>\n      <th>Tin học</th>\n      <th>Toán</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Tổ 1</td>\n      <td>9.0</td>\n      <td>8.5</td>\n    </tr>\n  </tbody>\n</table>',
+      hints: [
+        'Thêm thẻ <caption>Tổng hợp điểm cuối kì 1</caption> ngay sau thẻ mở <table>.',
+        'Bọc các hàng tiêu đề trong <thead>...</thead> và các hàng dữ liệu trong <tbody>...</tbody>.',
+        'Hàng 1 dùng <th rowspan="2">Tổ</th> và <th colspan="2">Điểm trung bình</th>; hàng 2 chỉ còn 2 ô <th>Tin học</th> và <th>Toán</th>.'
+      ],
+      criteria: [
+        {
+          id: 'table-caption',
+          label: 'Có <caption> có nội dung nằm bên trong <table>',
+          check: function (doc) {
+            var cap = doc.querySelector('table > caption');
+            return Boolean(cap && normText(cap.textContent).length > 0);
+          }
+        },
+        {
+          id: 'table-sections',
+          label: 'Bảng có đủ <thead>, <tbody> và ít nhất 1 ô dữ liệu <td>',
+          check: function (doc) {
+            return Boolean(doc.querySelector('table thead') && doc.querySelector('table tbody td'));
+          }
+        },
+        {
+          id: 'table-rowspan-colspan',
+          label: 'Có ô <th> dùng rowspan="2" và ô <th> dùng colspan >= 2',
+          check: function (doc) {
+            var ths = doc.querySelectorAll('table th');
+            var hasRow = false;
+            var hasCol = false;
+            for (var i = 0; i < ths.length; i++) {
+              var rs = parseInt(ths[i].getAttribute('rowspan') || '0', 10);
+              var cs = parseInt(ths[i].getAttribute('colspan') || '0', 10);
+              if (rs >= 2) hasRow = true;
+              if (cs >= 2) hasCol = true;
+            }
+            return hasRow && hasCol;
+          }
+        }
+      ]
+    },
+    {
+      id: 'lab-11-3',
+      lessonId: 'bai-11',
+      code: '11.3',
+      title: 'Trang mini tổng hợp Cuối kì 1',
+      description: 'Tạo một trang giới thiệu CLB hoàn chỉnh kết hợp kiến thức Bài 8–11: (1) tiêu đề <h1> có thuộc tính style chứa color hoặc text-align; (2) ảnh <img src="images/sun.png" width="100"> có alt (không đặt height để giữ tỉ lệ); (3) danh sách điều hướng gồm ít nhất 2 liên kết <a> mở vào cùng một khung <iframe> qua thuộc tính target trùng với name của iframe.',
+      starterCode: '<h1>Câu lạc bộ Tin học</h1>\n<img src="images/sun.png">\n<p>\n  <a href="bando.html">Sơ đồ trường</a> |\n  <a href="CLB.html">Danh sách CLB</a>\n</p>\n<iframe src="bando.html"></iframe>',
+      solutionCode: '<h1 style="color:#1d4ed8;text-align:center">Câu lạc bộ Tin học</h1>\n<p style="text-align:center"><img src="images/sun.png" alt="Logo CLB" width="100"></p>\n<p style="text-align:center">\n  <a href="bando.html" target="xem_trang">Sơ đồ trường</a> |\n  <a href="CLB.html" target="xem_trang">Danh sách CLB</a>\n</p>\n<iframe name="xem_trang" src="bando.html" width="100%" height="240"></iframe>',
+      hints: [
+        'Thêm style="color:#1d4ed8;text-align:center" vào thẻ <h1>.',
+        'Ở thẻ <img> thêm alt="..." và width="100" (bỏ height để trình duyệt tự giữ tỉ lệ ảnh).',
+        'Đặt name="xem_trang" cho <iframe> và target="xem_trang" cho cả 2 thẻ <a>.'
+      ],
+      criteria: [
+        {
+          id: 'mini-h1-style',
+          label: 'Thẻ <h1> có thuộc tính style định dạng color hoặc text-align',
+          check: function (doc) {
+            var h1 = doc.querySelector('h1');
+            if (!h1) return false;
+            var st = parseInlineStyle(h1.getAttribute('style'));
+            return Boolean(st.color || st['text-align']);
+          }
+        },
+        {
+          id: 'mini-img',
+          label: 'Có <img src="images/sun.png"> có alt, đặt width và không đặt height',
+          check: function (doc) {
+            var imgs = doc.querySelectorAll('img');
+            for (var i = 0; i < imgs.length; i++) {
+              var im = imgs[i];
+              var st = parseInlineStyle(im.getAttribute('style'));
+              if (
+                hasAttrVal(im, 'src', 'images/sun.png') &&
+                normText(im.getAttribute('alt')).length > 0 &&
+                im.hasAttribute('width') &&
+                !im.hasAttribute('height') &&
+                !st.height
+              ) return true;
+            }
+            return false;
+          }
+        },
+        {
+          id: 'mini-iframe-nav',
+          label: 'Ít nhất 2 thẻ <a> có target trùng khớp với name của <iframe>',
+          check: function (doc) {
+            var frames = doc.querySelectorAll('iframe');
+            var links = doc.querySelectorAll('a');
+            for (var fi = 0; fi < frames.length; fi++) {
+              var fname = (frames[fi].getAttribute('name') || '').trim();
+              if (!fname) continue;
+              var matched = 0;
+              for (var li = 0; li < links.length; li++) {
+                if ((links[li].getAttribute('target') || '').trim() === fname && normText(links[li].getAttribute('href')).length > 0) {
+                  matched++;
+                }
+              }
+              if (matched >= 2) return true;
+            }
+            return false;
+          }
+        }
+      ]
     }
   ];
 

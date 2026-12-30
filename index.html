@@ -1,14 +1,50 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light" data-font-size="md">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Ôn thi Tin học 12 cuối học kì 1 (Bài 6 – Bài 11): lý thuyết trọng tâm, 144 câu trắc nghiệm, 24 câu Đúng/Sai, 12 bài thực hành HTML và đề thi thử 45 phút.">
+  <meta name="theme-color" id="meta-theme-color" content="#f4f6fb">
   <title>Ôn Tin 12 — Cuối học kì 1</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Segoe UI,sans-serif' font-size='28' font-weight='700' fill='%23ffffff'%3E12%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var theme = 'system';
+      var fontSize = 'md';
+      var collapsed = false;
+      try {
+        var raw = localStorage.getItem('ontin12_prefs_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && (p.theme === 'light' || p.theme === 'dark' || p.theme === 'sepia' || p.theme === 'system')) theme = p.theme;
+          if (p && (p.fontSize === 'sm' || p.fontSize === 'md' || p.fontSize === 'lg')) fontSize = p.fontSize;
+          if (p && p.sidebarCollapsed === true) collapsed = true;
+        }
+      } catch (_e) {}
+      var resolved = theme;
+      if (resolved === 'system') {
+        try {
+          resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (_e) {
+          resolved = 'light';
+        }
+      }
+      var root = document.documentElement;
+      root.dataset.theme = resolved;
+      root.dataset.themePref = theme;
+      root.dataset.fontSize = fontSize;
+      if (collapsed) root.classList.add('sidebar-is-collapsed');
+      var colors = { light: '#f4f6fb', dark: '#0b1120', sepia: '#f3ead8' };
+      var meta = document.getElementById('meta-theme-color');
+      if (meta && colors[resolved]) meta.setAttribute('content', colors[resolved]);
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/lessons.js"></script>
   <script defer src="js/questions.js"></script>
   <script defer src="js/labs.js"></script>
   <script defer src="js/storage.js"></script>
+  <script defer src="js/presence.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -21,77 +57,108 @@
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
-      <div class="mobile-title">Ôn Tin 12 · Giữa kì 1</div>
-      <span class="mobile-progress" id="mobile-progress-text">0%</span>
+      <div class="mobile-title">Ôn Tin 12 · HK1</div>
+      <div class="mobile-header-actions">
+        <span class="live-pill-compact" id="presence-badge-mobile" title="Số người đang xem trang web">
+          <span class="live-dot connecting" id="presence-dot-mobile"></span>
+          <span id="presence-online-mobile">1</span>
+        </span>
+        <button type="button" class="icon-btn" id="mobile-theme-btn" aria-label="Chỉnh giao diện &amp; cỡ chữ" title="Giao diện">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <span class="mobile-progress" id="mobile-progress-text">0%</span>
+      </div>
     </header>
 
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Thanh điều hướng bên trái">
       <div class="sidebar-brand">
         <div class="brand-mark">12</div>
         <div class="brand-info">
           <div class="brand-name">Ôn Tin 12</div>
-          <div class="brand-sub">Giữa kì 1 · Bài 6 – 11</div>
+          <div class="brand-sub">Cuối kì 1 · Bài 6 – 11</div>
         </div>
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Thu gọn thanh bên" title="Thu gọn / Mở rộng">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
       </div>
 
       <nav class="nav-list" aria-label="Điều hướng chính">
-        <button type="button" class="nav-item active" data-view="dashboard">
+        <button type="button" class="nav-item active" data-view="dashboard" title="Tổng quan">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
-          <span>Tổng quan</span>
+          <span class="nav-label">Tổng quan</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="theory">
+        <button type="button" class="nav-item" data-view="theory" title="Lý thuyết">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
-          <span>Lý thuyết</span>
+          <span class="nav-label">Lý thuyết</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="quiz">
+        <button type="button" class="nav-item" data-view="quiz" title="Luyện tập trắc nghiệm &amp; Đúng/Sai">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 11l3 3L22 4"></path>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
-          <span>Trắc nghiệm</span>
+          <span class="nav-label">Trắc nghiệm</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="practice">
+        <button type="button" class="nav-item" data-view="practice" title="Thực hành HTML">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
-          <span>Thực hành HTML</span>
+          <span class="nav-label">Thực hành HTML</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="exam">
+        <button type="button" class="nav-item" data-view="exam" title="Thi thử cuối kì 1 (24 TN + 4 Đ/S)">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="13" r="8"></circle>
             <polyline points="12 9 12 13 15 15"></polyline>
             <line x1="9" y1="2" x2="15" y2="2"></line>
           </svg>
-          <span>Thi thử</span>
+          <span class="nav-label">Thi thử</span>
         </button>
 
-        <button type="button" class="nav-item" data-view="mistakes">
+        <button type="button" class="nav-item" data-view="mistakes" title="Câu làm sai">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
           </svg>
-          <span>Câu làm sai</span>
+          <span class="nav-label">Câu làm sai</span>
           <span class="nav-badge hidden" id="wrong-count-badge">0</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
+        <div class="presence-card" id="presence-card-sidebar" title="Thống kê người xem trang web">
+          <div class="presence-row">
+            <span class="presence-status-label">
+              <span class="live-dot connecting" id="presence-dot-sidebar"></span>
+              <span id="presence-status-text">Đang kết nối</span>
+            </span>
+            <strong class="presence-online-num" id="presence-online-sidebar">1</strong>
+          </div>
+          <div class="presence-subrow">
+            <span>Tổng lượt xem</span>
+            <strong id="presence-visits-sidebar">—</strong>
+          </div>
+        </div>
+
         <div class="progress-summary">
           <div class="progress-summary-head">
             <span>Tiến độ ôn tập</span>
@@ -101,18 +168,115 @@
             <div class="progress-fill" id="sidebar-progress-bar" style="width: 0%"></div>
           </div>
         </div>
-        <button type="button" class="btn btn-subtle btn-block" id="open-backup-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Sao lưu / Khôi phục</span>
-        </button>
+
+        <div class="sidebar-action-row">
+          <button type="button" class="btn btn-subtle btn-block" id="open-appearance-btn" title="Giao diện &amp; cỡ chữ">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="btn-label">Giao diện</span>
+          </button>
+          <button type="button" class="btn btn-subtle btn-block" id="open-backup-btn" title="Sao lưu / Khôi phục">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="btn-label">Sao lưu</span>
+          </button>
+        </div>
       </div>
     </aside>
 
     <main class="main-content" id="main-content"></main>
+
+    <nav class="mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
+      <button type="button" class="bottom-nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Tổng quan</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="theory">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Lý thuyết</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="quiz">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>Luyện tập</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="practice">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span>Thực hành</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="exam">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"></circle>
+          <polyline points="12 9 12 13 15 15"></polyline>
+          <line x1="9" y1="2" x2="15" y2="2"></line>
+        </svg>
+        <span>Thi thử</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-overlay hidden" id="appearance-modal" role="dialog" aria-modal="true" aria-labelledby="appearance-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h2 id="appearance-modal-title">Giao diện &amp; cỡ chữ</h2>
+        <button type="button" class="icon-btn" id="close-appearance-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="pref-section">
+          <div class="pref-label">Chế độ màu</div>
+          <div class="theme-grid">
+            <button type="button" class="theme-option" data-theme-choice="light">
+              <span class="theme-swatch swatch-light"></span>
+              <span>Sáng</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="dark">
+              <span class="theme-swatch swatch-dark"></span>
+              <span>Tối</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="sepia">
+              <span class="theme-swatch swatch-sepia"></span>
+              <span>Dịu mắt</span>
+            </button>
+            <button type="button" class="theme-option" data-theme-choice="system">
+              <span class="theme-swatch swatch-system"></span>
+              <span>Hệ thống</span>
+            </button>
+          </div>
+        </div>
+        <div class="pref-section">
+          <div class="pref-label">Cỡ chữ đọc bài</div>
+          <div class="segmented segmented-full">
+            <button type="button" class="seg-btn" data-font-choice="sm">Nhỏ</button>
+            <button type="button" class="seg-btn" data-font-choice="md">Vừa</button>
+            <button type="button" class="seg-btn" data-font-choice="lg">Lớn</button>
+          </div>
+        </div>
+        <p class="muted-text small-text" style="margin:0">Thay đổi được áp dụng tức thì và tự lưu trên thiết bị (không ảnh hưởng bài thi đang làm).</p>
+      </div>
+    </div>
   </div>
 
   <div class="modal-overlay hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">

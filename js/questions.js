@@ -935,6 +935,1028 @@ window.OnTin.MCQS = [
     ],
     answer: 2,
     explanation: 'Thẻ <iframe> sử dụng thuộc tính src (không phải href) cùng width="80%" và height="300".'
+  },
+  // --- BÀI 6 (b6-13..b6-24) ---
+  {
+    id: 'b6-13',
+    lessonId: 'bai-6',
+    number: 13,
+    prompt: 'Bộ quy tắc ứng xử trên mạng xã hội được ban hành theo Quyết định số 874/QĐ-BTTTT ngày 17/6/2021 gồm mấy quy tắc chung?',
+    options: [
+      '2 quy tắc.',
+      '3 quy tắc.',
+      '4 quy tắc.',
+      '6 quy tắc.'
+    ],
+    answer: 2,
+    explanation: 'Bộ quy tắc gồm 4 quy tắc chung: Tôn trọng/tuân thủ pháp luật; Lành mạnh; An toàn, bảo mật thông tin; và Trách nhiệm.'
+  },
+  {
+    id: 'b6-14',
+    lessonId: 'bai-6',
+    number: 14,
+    prompt: 'Quy tắc nào sau đây KHÔNG thuộc 4 quy tắc chung trong Quyết định số 874/QĐ-BTTTT?',
+    options: [
+      'Tôn trọng, tuân thủ pháp luật.',
+      'Lành mạnh.',
+      'An toàn, bảo mật thông tin.',
+      'Ưu tiên tốc độ chia sẻ thông tin.'
+    ],
+    answer: 3,
+    explanation: 'Bốn quy tắc chung là Tôn trọng/tuân thủ pháp luật, Lành mạnh, An toàn/bảo mật thông tin và Trách nhiệm — không có quy tắc ưu tiên tốc độ chia sẻ.'
+  },
+  {
+    id: 'b6-15',
+    lessonId: 'bai-6',
+    number: 15,
+    prompt: 'Hành vi viết toàn bộ nội dung bình luận bằng CHỮ IN HOA trên diễn đàn thường bị hiểu là gì?',
+    options: [
+      'Thể hiện sự tôn trọng đặc biệt với người đọc.',
+      'Giống như đang quát nạt, thiếu lịch sự.',
+      'Tuân thủ quy tắc trình bày văn bản chuẩn.',
+      'Giúp trình duyệt hiển thị tiếng Việt có dấu rõ hơn.'
+    ],
+    answer: 1,
+    explanation: 'Trên không gian mạng, việc viết toàn bộ câu bằng chữ in hoa thường bị xem là quát nạt, gay gắt và thiếu lịch sự.'
+  },
+  {
+    id: 'b6-16',
+    lessonId: 'bai-6',
+    number: 16,
+    prompt: 'Vì sao tin nhắn văn bản hoặc email dễ gây hiểu lầm hơn so với trò chuyện trực tiếp?',
+    options: [
+      'Vì tin nhắn văn bản có chi phí gửi rất cao.',
+      'Vì thiếu các tín hiệu phi ngôn ngữ như nét mặt, giọng nói, cử chỉ.',
+      'Vì mạng Internet không truyền được dấu câu tiếng Việt.',
+      'Vì người nhận luôn không đọc được tin nhắn dài.'
+    ],
+    answer: 1,
+    explanation: 'Giao tiếp qua văn bản trực tuyến thiếu nét mặt, ánh mắt, giọng điệu và ngôn ngữ cơ thể nên người đọc dễ hiểu sai cảm xúc.'
+  },
+  {
+    id: 'b6-17',
+    lessonId: 'bai-6',
+    number: 17,
+    prompt: 'Dấu hiệu nào sau đây giúp em cảnh giác với một tin giả (fake news) trên mạng xã hội?',
+    options: [
+      'Bài viết đăng trên cổng thông tin chính thức có tên miền .gov.vn.',
+      'Thông tin có dẫn nguồn rõ ràng từ báo chí chính thống.',
+      'Tiêu đề giật tít, nhiều lỗi chính tả và thúc giục chia sẻ ngay lập tức.',
+      'Nội dung được xác nhận bởi nhiều cơ quan uy tín.'
+    ],
+    answer: 2,
+    explanation: 'Tin giả thường dùng tiêu đề giật gân, sai chính tả, không có nguồn đáng tin và kích động người đọc chia sẻ vội.'
+  },
+  {
+    id: 'b6-18',
+    lessonId: 'bai-6',
+    number: 18,
+    prompt: 'Một tin nhắn lạ thông báo em trúng thưởng điện thoại và yêu cầu nhập mã OTP gửi về máy để nhận quà. Cách xử lí đúng là gì?',
+    options: [
+      'Cung cấp mã OTP ngay để không bỏ lỡ cơ hội trúng thưởng.',
+      'Chuyển tiếp tin nhắn đó cho toàn bộ nhóm lớp cùng thử.',
+      'Tuyệt đối không bấm vào link lạ hay cung cấp mã OTP; chặn và báo cáo tài khoản.',
+      'Trả lời lại bằng ảnh chụp căn cước công dân để xác minh danh tính.'
+    ],
+    answer: 2,
+    explanation: 'Mã OTP là lớp bảo mật tối mật; không bao giờ chia sẻ cho người lạ hoặc bấm vào liên kết lừa đảo.'
+  },
+  {
+    id: 'b6-19',
+    lessonId: 'bai-6',
+    number: 19,
+    prompt: 'Khi phát hiện một bạn cùng lớp đang bị một số tài khoản ẩn danh bình luận xúc phạm (bắt nạt qua mạng), em nên làm gì?',
+    options: [
+      'Vào bình luận chửi lại những tài khoản kia giúp bạn.',
+      'Lưu giữ bằng chứng, động viên bạn, báo cáo tài khoản vi phạm và báo thầy cô hoặc phụ huynh.',
+      'Chia sẻ bài viết đó lên trang cá nhân cho mọi người bàn tán.',
+      'Làm ngơ vì chuyện trên mạng không ảnh hưởng đến đời thực.'
+    ],
+    answer: 1,
+    explanation: 'Không trả đũa bằng lời lẽ xúc phạm; cần lưu bằng chứng, chặn/báo cáo, hỗ trợ tinh thần bạn và báo người lớn có trách nhiệm.'
+  },
+  {
+    id: 'b6-20',
+    lessonId: 'bai-6',
+    number: 20,
+    prompt: 'Khi gửi lời động viên tới một người bạn vừa thi trượt qua tin nhắn, em đang thể hiện rõ nhất khía cạnh nhân văn nào?',
+    options: [
+      'Hỗ trợ.',
+      'Lịch sự.',
+      'Bảo mật.',
+      'Trách nhiệm pháp lí.'
+    ],
+    answer: 0,
+    explanation: 'Gửi lời động viên, an ủi, sẻ chia kịp thời khi người khác gặp khó khăn thể hiện rõ khía cạnh Hỗ trợ.'
+  },
+  {
+    id: 'b6-21',
+    lessonId: 'bai-6',
+    number: 21,
+    prompt: 'Phát biểu nào sau đây đúng về quyền riêng tư khi chia sẻ ảnh chụp tập thể lớp lên mạng xã hội?',
+    options: [
+      'Cứ là ảnh chụp chung thì muốn đăng ảnh nào cũng được.',
+      'Nên chọn ảnh lịch sự và hỏi ý kiến các bạn trong ảnh nếu có bạn không muốn công khai.',
+      'Có thể tự ý ghép mặt bạn bè vào ảnh hài hước để tăng tương tác.',
+      'Chụp lén bạn đang ngủ gật trong lớp rồi đăng kèm tên thật.'
+    ],
+    answer: 1,
+    explanation: 'Tôn trọng quyền riêng tư đòi hỏi không đăng ảnh riêng tư hoặc hình ảnh gây ảnh hưởng xấu tới người khác khi chưa được đồng ý.'
+  },
+  {
+    id: 'b6-22',
+    lessonId: 'bai-6',
+    number: 22,
+    prompt: 'Quy tắc “Trách nhiệm” trong QĐ 874/QĐ-BTTTT đòi hỏi người dùng mạng xã hội làm gì?',
+    options: [
+      'Chỉ đăng bài ẩn danh để không ai biết mình là ai.',
+      'Chịu trách nhiệm về các hành vi, ứng xử trên mạng xã hội và phối hợp xử lí thông tin vi phạm.',
+      'Phải chia sẻ lại mọi bài viết của cơ quan báo chí.',
+      'Phải trả lời tất cả bình luận dưới bài đăng trong 5 phút.'
+    ],
+    answer: 1,
+    explanation: 'Người dùng có trách nhiệm về phát ngôn, hành vi của mình và hợp tác với cơ quan chức năng khi phát hiện vi phạm.'
+  },
+  {
+    id: 'b6-23',
+    lessonId: 'bai-6',
+    number: 23,
+    prompt: 'Trong các hành động sau, hành động nào là biểu hiện của nhược điểm “thiếu kết nối cá nhân chặt chẽ” trên không gian mạng?',
+    options: [
+      'Họp trực tuyến tiết kiệm chi phí vé máy bay.',
+      'Kẻ xấu tạo tài khoản giả mạo giáo viên để nhắn tin vay tiền phụ huynh.',
+      'Mạng bị mất kết nối đột ngột giữa buổi học.',
+      'Gửi bài tập qua email nhanh hơn giao trực tiếp.'
+    ],
+    answer: 1,
+    explanation: 'Trên mạng dễ giấu mặt, tạo bản sao và giả mạo danh tính, khiến việc xây dựng lòng tin và kết nối chặt chẽ trở nên khó khăn.'
+  },
+  {
+    id: 'b6-24',
+    lessonId: 'bai-6',
+    number: 24,
+    prompt: 'Khi thảo luận bài học trên diễn đàn của lớp, hành vi nào sau đây thể hiện rõ quy tắc “Lành mạnh”?',
+    options: [
+      'Dùng từ lóng thô tục để tạo không khí vui vẻ.',
+      'Gửi liên kết quảng cáo game kiếm tiền vào chủ đề ôn thi.',
+      'Trao đổi văn minh, tôn trọng văn hoá, chia sẻ tài liệu học tập bổ ích.',
+      'Đặt biệt danh phản cảm để trêu đùa bạn cùng nhóm.'
+    ],
+    answer: 2,
+    explanation: 'Quy tắc Lành mạnh yêu cầu hành vi và ứng xử phù hợp với giá trị đạo đức, văn hoá và truyền thống tốt đẹp.'
+  },
+  // --- BÀI 7 (b7-13..b7-24) ---
+  {
+    id: 'b7-13',
+    lessonId: 'bai-7',
+    number: 13,
+    prompt: 'Phần mở rộng tệp nào sau đây là đúng cho một tệp trang web viết bằng HTML?',
+    options: [
+      '.doc hoặc .docx',
+      '.html hoặc .htm',
+      '.txt hoặc .rtf',
+      '.css hoặc .js'
+    ],
+    answer: 1,
+    explanation: 'Tệp HTML có phần mở rộng chuẩn là .html hoặc .htm.'
+  },
+  {
+    id: 'b7-14',
+    lessonId: 'bai-7',
+    number: 14,
+    prompt: 'Đoạn mã nào sau đây tuân thủ đúng quy tắc lồng thẻ HTML?',
+    options: [
+      '<p>Học <b>Tin học</p></b> rất vui.',
+      '<div><h1>Chào <em>bạn</h1></em></div>',
+      '<p>Học <b><em>Tin học</em></b> rất vui.</p>',
+      '<span><i>Chữ nghiêng</span></i>'
+    ],
+    answer: 2,
+    explanation: 'Quy tắc lồng thẻ là mở sau đóng trước: <em> mở sau <b> nên phải đóng </em> trước </b>, và cả hai nằm gọn trong <p>...</p>.'
+  },
+  {
+    id: 'b7-15',
+    lessonId: 'bai-7',
+    number: 15,
+    prompt: 'Cú pháp nào sau đây dùng để viết chú thích (comment) không hiển thị trên trình duyệt trong HTML?',
+    options: [
+      '// Nội dung chú thích',
+      '/* Nội dung chú thích */',
+      '<!-- Nội dung chú thích -->',
+      '# Nội dung chú thích'
+    ],
+    answer: 2,
+    explanation: 'Chú thích trong HTML luôn đặt giữa <!-- và --> và hoàn toàn không hiển thị trên cửa sổ trình duyệt.'
+  },
+  {
+    id: 'b7-16',
+    lessonId: 'bai-7',
+    number: 16,
+    prompt: 'Trong cấu trúc cây phần tử HTML, phần tử nào KHÔNG được phép chứa phần tử con bên trong?',
+    options: [
+      '<body>',
+      '<div>',
+      '<title>',
+      '<head>'
+    ],
+    answer: 2,
+    explanation: 'Phần tử <title> chỉ được phép chứa văn bản thuần, không được chứa các phần tử HTML con.'
+  },
+  {
+    id: 'b7-17',
+    lessonId: 'bai-7',
+    number: 17,
+    prompt: 'Nhóm thẻ nào sau đây ĐỀU là thẻ đơn trong HTML?',
+    options: [
+      '<br>, <hr>, <img>, <meta>',
+      '<p>, <br>, <div>, <hr>',
+      '<h1>, <title>, <img>, <a>',
+      '<span>, <meta>, <b>, <hr>'
+    ],
+    answer: 0,
+    explanation: '<br>, <hr>, <img>, <meta> đều là thẻ đơn (không có thẻ đóng).'
+  },
+  {
+    id: 'b7-18',
+    lessonId: 'bai-7',
+    number: 18,
+    prompt: 'Phát biểu nào sau đây đúng về việc phân biệt chữ hoa và chữ thường của tên thẻ HTML?',
+    options: [
+      'Bắt buộc viết toàn bộ bằng chữ in hoa.',
+      'Tên thẻ không phân biệt chữ hoa, chữ thường nhưng quy ước nên viết thường.',
+      'Chỉ thẻ mở được viết hoa, thẻ đóng phải viết thường.',
+      'Thẻ <HEAD> và <head> là hai phần tử khác nhau.'
+    ],
+    answer: 1,
+    explanation: 'HTML không phân biệt hoa thường đối với tên thẻ, tuy nhiên theo quy ước chuẩn HTML5 nên viết chữ thường.'
+  },
+  {
+    id: 'b7-19',
+    lessonId: 'bai-7',
+    number: 19,
+    prompt: 'Cho đoạn mã HTML sau. Hỏi có TỔNG CỘNG bao nhiêu phần tử HTML trong đoạn mã này (không tính <!DOCTYPE html>)?',
+    code: '<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8">\n    <title>Lớp 12A</title>\n  </head>\n  <body>\n    <h1>Xin chào</h1>\n    <p>Học <em>HTML</em></p>\n  </body>\n</html>',
+    options: [
+      '6 phần tử.',
+      '7 phần tử.',
+      '8 phần tử.',
+      '9 phần tử.'
+    ],
+    answer: 2,
+    explanation: 'Gồm 8 phần tử: html, head, meta, title, body, h1, p, em. Dòng <!DOCTYPE html> không phải phần tử HTML.'
+  },
+  {
+    id: 'b7-20',
+    lessonId: 'bai-7',
+    number: 20,
+    prompt: 'Cho đoạn mã sau. Hai phần tử nào là “anh em” (có cùng phần tử cha trực tiếp)?',
+    code: '<body>\n  <header><h1>Trang chủ</h1></header>\n  <main><p>Nội dung</p></main>\n  <footer>Bản quyền</footer>\n</body>',
+    options: [
+      '<h1> và <p>.',
+      '<header>, <main> và <footer>.',
+      '<body> và <h1>.',
+      '<main> và <h1>.'
+    ],
+    answer: 1,
+    explanation: '<header>, <main> và <footer> đều là con trực tiếp của <body> nên là các phần tử anh em.'
+  },
+  {
+    id: 'b7-21',
+    lessonId: 'bai-7',
+    number: 21,
+    prompt: 'Ai là người giới thiệu HTML đầu tiên tại CERN vào đầu thập niên 1990?',
+    options: [
+      'Bill Gates.',
+      'Tim Berners-Lee.',
+      'Linus Torvalds.',
+      'Alan Turing.'
+    ],
+    answer: 1,
+    explanation: 'Tim Berners-Lee là nhà khoa học tại CERN giới thiệu HTML (bản đầu tiên cuối năm 1991).'
+  },
+  {
+    id: 'b7-22',
+    lessonId: 'bai-7',
+    number: 22,
+    prompt: 'Thẻ ngữ nghĩa nào trong HTML5 thường dùng để bao bọc thanh điều hướng gồm các liên kết chính của trang web?',
+    options: [
+      '<nav>',
+      '<title>',
+      '<meta>',
+      '<hr>'
+    ],
+    answer: 0,
+    explanation: 'Thẻ <nav> biểu thị vùng điều hướng chứa các liên kết chính; <header> là đầu trang, <main> là nội dung chính, <footer> là chân trang.'
+  },
+  {
+    id: 'b7-23',
+    lessonId: 'bai-7',
+    number: 23,
+    prompt: 'Trong Notepad++, thao tác nào dùng để bật tô màu cú pháp cho tệp HTML?',
+    options: [
+      'Language -> H -> HTML.',
+      'View -> Zoom -> HTML.',
+      'File -> Print -> HTML.',
+      'Search -> Replace -> HTML.'
+    ],
+    answer: 0,
+    explanation: 'Trong Notepad++ chọn Language -> H -> HTML; còn trong Sublime Text chọn View -> Syntax -> HTML.'
+  },
+  {
+    id: 'b7-24',
+    lessonId: 'bai-7',
+    number: 24,
+    prompt: 'Nếu bỏ qua dòng <meta charset="utf-8"> trên một số trình duyệt cấu hình mặc định khác UTF-8, hiện tượng gì dễ xảy ra nhất?',
+    options: [
+      'Trang web không thể chèn được hình ảnh.',
+      'Chữ tiếng Việt có dấu bị lỗi phông (kí tự lạ).',
+      'Thẻ <title> biến mất khỏi cửa sổ.',
+      'Các thẻ <p> không còn xuống dòng.'
+    ],
+    answer: 1,
+    explanation: '<meta charset="utf-8"> giúp trình duyệt giải mã đúng bảng mã Unicode UTF-8 để hiển thị chính xác tiếng Việt có dấu.'
+  },
+  // --- BÀI 8 (b8-13..b8-24) ---
+  {
+    id: 'b8-13',
+    lessonId: 'bai-8',
+    number: 13,
+    prompt: 'Thuộc tính CSS nào bên trong style="..." dùng để đổi màu nền của một phần tử?',
+    options: [
+      'color',
+      'background-color',
+      'text-color',
+      'font-background'
+    ],
+    answer: 1,
+    explanation: 'color đặt màu chữ, còn background-color đặt màu nền của phần tử.'
+  },
+  {
+    id: 'b8-14',
+    lessonId: 'bai-8',
+    number: 14,
+    prompt: 'Trong đoạn mã sau, chữ “HTML” sẽ hiển thị màu gì?',
+    code: '<div style="color:blue">\n  <p>Học <span style="color:red">HTML</span> rất vui</p>\n</div>',
+    options: [
+      'Màu xanh dương vì kế thừa từ <div>.',
+      'Màu đỏ vì quy tắc khai báo trực tiếp ở <span> ghi đè màu kế thừa.',
+      'Màu đen mặc định của trình duyệt.',
+      'Không hiển thị vì xung đột màu sắc.'
+    ],
+    answer: 1,
+    explanation: 'Theo tính kế thừa, phần tử con nhận style của cha nhưng nếu con tự khai báo đè lại thì ưu tiên style của con (màu đỏ).'
+  },
+  {
+    id: 'b8-15',
+    lessonId: 'bai-8',
+    number: 15,
+    prompt: 'Đoạn mã nào sau đây căn giữa nội dung của một tiêu đề <h1>?',
+    options: [
+      '<h1 align="middle">Chào mừng</h1>',
+      '<h1 style="text-align:center">Chào mừng</h1>',
+      '<h1 style="font-align:center">Chào mừng</h1>',
+      '<h1 style="color:center">Chào mừng</h1>'
+    ],
+    answer: 1,
+    explanation: 'Thuộc tính CSS căn lề ngang cho văn bản khối là text-align với các giá trị left, center, right, justify.'
+  },
+  {
+    id: 'b8-16',
+    lessonId: 'bai-8',
+    number: 16,
+    prompt: 'Thẻ nào tạo hiệu ứng tô nền vàng nổi bật cho một cụm từ quan trọng trong đoạn văn?',
+    options: [
+      '<del>',
+      '<mark>',
+      '<sub>',
+      '<hr>'
+    ],
+    answer: 1,
+    explanation: '<mark> tô nền nổi bật (mặc định màu vàng); <del> gạch ngang chữ; <sub> tạo chỉ số dưới.'
+  },
+  {
+    id: 'b8-17',
+    lessonId: 'bai-8',
+    number: 17,
+    prompt: 'Cách viết nào sau đây sử dụng đúng thẻ tạo chỉ số trên cho phương trình x² + 2x + 1 = 0?',
+    options: [
+      'x<sub>2</sub> + 2x + 1 = 0',
+      'x<sup>2</sup> + 2x + 1 = 0',
+      'x<small>2</small> + 2x + 1 = 0',
+      'x<top>2</top> + 2x + 1 = 0'
+    ],
+    answer: 1,
+    explanation: '<sup> (superscript) tạo chỉ số trên như số mũ; <sub> (subscript) tạo chỉ số dưới như H₂O.'
+  },
+  {
+    id: 'b8-18',
+    lessonId: 'bai-8',
+    number: 18,
+    prompt: 'Cặp kí hiệu nào ngăn cách tên thuộc tính CSS với giá trị và ngăn cách nhiều khai báo bên trong style="..."?',
+    options: [
+      'Dấu bằng (=) và dấu phẩy (,).',
+      'Dấu hai chấm (:) và dấu chấm phẩy (;).',
+      'Dấu gạch chéo (/) và dấu cách.',
+      'Dấu chấm (.) và dấu hai chấm (:).'
+    ],
+    answer: 1,
+    explanation: 'Bên trong thuộc tính style="...", dùng dấu hai chấm giữa tên–giá trị và dấu chấm phẩy giữa các cặp khai báo: color:red;font-size:18px.'
+  },
+  {
+    id: 'b8-19',
+    lessonId: 'bai-8',
+    number: 19,
+    prompt: 'Giá trị màu nào sau đây tương đương với color:rgb(0,0,255)?',
+    options: [
+      'Màu đỏ (red).',
+      'Màu xanh lá (green).',
+      'Màu xanh dương (blue).',
+      'Màu trắng (white).'
+    ],
+    answer: 2,
+    explanation: 'Hệ RGB gồm 3 kênh (Red, Green, Blue) từ 0 đến 255. Giá trị (0, 0, 255) là màu xanh dương thuần (tương đương #0000ff).'
+  },
+  {
+    id: 'b8-20',
+    lessonId: 'bai-8',
+    number: 20,
+    prompt: 'Thẻ nào giữ nguyên toàn bộ khoảng trắng và dấu xuống dòng (Enter) như khi người soạn gõ trong mã nguồn?',
+    options: [
+      '<p>',
+      '<span>',
+      '<pre>',
+      '<div>'
+    ],
+    answer: 2,
+    explanation: 'Thẻ <pre> (preformatted text) bảo toàn nguyên vẹn dấu cách và ngắt dòng, thường dùng khi trình bày đoạn mã nguồn.'
+  },
+  {
+    id: 'b8-21',
+    lessonId: 'bai-8',
+    number: 21,
+    prompt: 'Để tạo đường gạch ngang qua chữ (ví dụ biểu thị giá cũ đã bị xoá), có thể dùng thẻ nào?',
+    options: [
+      '<del>',
+      '<mark>',
+      '<em>',
+      '<sup>'
+    ],
+    answer: 0,
+    explanation: 'Thẻ <del> (hoặc CSS text-decoration:line-through) hiển thị chữ có đường gạch ngang ở giữa.'
+  },
+  {
+    id: 'b8-22',
+    lessonId: 'bai-8',
+    number: 22,
+    prompt: 'Trong HTML5, thẻ nào sau đây là thẻ trình bày cũ KHÔNG được khuyến khích dùng và nên thay bằng thuộc tính style?',
+    options: [
+      '<strong>',
+      '<u>',
+      '<em>',
+      '<p>'
+    ],
+    answer: 1,
+    explanation: 'HTML5 không khuyến khích <u>, <big> hay <font>; thay vào đó nên dùng CSS như text-decoration:underline, font-size.'
+  },
+  {
+    id: 'b8-23',
+    lessonId: 'bai-8',
+    number: 23,
+    prompt: 'Điểm khác nhau giữa thẻ <br> và thẻ <p> khi trình bày văn bản là gì?',
+    options: [
+      '<br> in đậm văn bản, còn <p> in nghiêng.',
+      '<br> chỉ ngắt xuống dòng mới (không tạo khoảng cách đoạn), còn <p> tạo đoạn văn riêng có khoảng trống trên và dưới.',
+      '<br> là thẻ đôi, còn <p> là thẻ đơn.',
+      'Hai thẻ có cách hiển thị hoàn toàn giống nhau.'
+    ],
+    answer: 1,
+    explanation: '<br> là thẻ đơn chỉ xuống dòng, trong khi <p>...</p> định nghĩa một đoạn văn khối có khoảng cách lề trên và dưới.'
+  },
+  {
+    id: 'b8-24',
+    lessonId: 'bai-8',
+    number: 24,
+    prompt: 'Cho đoạn mã sau. Dòng chữ “Xin chào” và “các bạn” sẽ hiển thị như thế nào trên trình duyệt?',
+    code: '<p>Xin chào</p><div>các bạn</div>',
+    options: [
+      'Nằm trên cùng một dòng vì chỉ có một thẻ <p>.',
+      'Hiển thị trên hai dòng riêng biệt vì cả <p> và <div> đều là phần tử khối.',
+      'Bị lỗi cú pháp không hiển thị được.',
+      '“các bạn” hiển thị in đậm vì nằm trong <div>.'
+    ],
+    answer: 1,
+    explanation: 'Cả <p> và <div> đều là phần tử cấp khối (block), tự động bắt đầu trên dòng mới.'
+  },
+  // --- BÀI 9 (b9-13..b9-24) ---
+  {
+    id: 'b9-13',
+    lessonId: 'bai-9',
+    number: 13,
+    prompt: 'Thuộc tính type nào của thẻ <ol> đánh số thứ tự bằng chữ cái in hoa (A, B, C, ...)?',
+    options: [
+      'type="a"',
+      'type="A"',
+      'type="I"',
+      'type="1"'
+    ],
+    answer: 1,
+    explanation: 'type="A" đánh chữ in hoa A, B, C; type="a" chữ thường; type="I" số La Mã hoa; type="i" số La Mã thường; type="1" số Ả Rập.'
+  },
+  {
+    id: 'b9-14',
+    lessonId: 'bai-9',
+    number: 14,
+    prompt: 'Danh sách tạo bởi đoạn mã sau bắt đầu và hiển thị các mục như thế nào?',
+    code: '<ol type="a" start="4">\n  <li>Tin học</li>\n  <li>Toán học</li>\n</ol>',
+    options: [
+      '4. Tin học và 5. Toán học.',
+      'd. Tin học và e. Toán học.',
+      'D. Tin học và E. Toán học.',
+      'iv. Tin học và v. Toán học.'
+    ],
+    answer: 1,
+    explanation: 'Thuộc tính start="4" luôn ghi bằng số nguyên, và hiển thị theo type="a" nên mục 4 là d, mục 5 là e.'
+  },
+  {
+    id: 'b9-15',
+    lessonId: 'bai-9',
+    number: 15,
+    prompt: 'Để ẩn hoàn toàn kí tự đầu dòng (dấu chấm tròn) của thẻ <ul>, ta dùng thuộc tính nào?',
+    options: [
+      'style="list-style-type:none"',
+      'style="list-style-type:hidden"',
+      'type="empty"',
+      'border="0"'
+    ],
+    answer: 0,
+    explanation: 'Bốn giá trị của list-style-type trên <ul> là disc (mặc định), circle, square và none (không hiển thị kí hiệu).'
+  },
+  {
+    id: 'b9-16',
+    lessonId: 'bai-9',
+    number: 16,
+    prompt: 'Trong danh sách mô tả <dl>, cặp thẻ nào đi kèm với nhau để ghi thuật ngữ và phần giải thích?',
+    options: [
+      '<li> và <dd>',
+      '<dt> và <dd>',
+      '<th> và <td>',
+      '<title> và <p>'
+    ],
+    answer: 1,
+    explanation: '<dl> chứa cặp <dt> (tên mục/thuật ngữ) và <dd> (mô tả/định nghĩa cho mục đó).'
+  },
+  {
+    id: 'b9-17',
+    lessonId: 'bai-9',
+    number: 17,
+    prompt: 'Vị trí đúng của thẻ <caption> khi đặt tên cho một bảng HTML là ở đâu?',
+    options: [
+      'Đặt ngay trước thẻ mở <table>.',
+      'Đặt bên trong <table>, ngay sau thẻ mở <table> và trước <tr> đầu tiên.',
+      'Đặt bên trong thẻ <head> giống như <title>.',
+      'Đặt bên trong thẻ <tr> đầu tiên.'
+    ],
+    answer: 1,
+    explanation: 'Thẻ <caption> phải đặt bên trong <table> và ngay sau thẻ mở <table> để trình duyệt gắn tên cho bảng đó.'
+  },
+  {
+    id: 'b9-18',
+    lessonId: 'bai-9',
+    number: 18,
+    prompt: 'So với ô dữ liệu <td>, ô tiêu đề <th> mặc định được trình duyệt hiển thị khác như thế nào?',
+    options: [
+      'Chữ in nghiêng và căn phải.',
+      'Chữ in đậm và căn giữa.',
+      'Chữ nhỏ hơn và gạch chân.',
+      'Không có sự khác biệt nào về kiểu chữ.'
+    ],
+    answer: 1,
+    explanation: 'Mặc định trình duyệt hiển thị nội dung trong <th> in đậm và căn giữa, còn <td> là chữ thường và căn trái.'
+  },
+  {
+    id: 'b9-19',
+    lessonId: 'bai-9',
+    number: 19,
+    prompt: 'Cho bảng 4 cột sau. Ở hàng thứ 2 (thẻ <tr> thứ hai), cần viết bao nhiêu thẻ <th> hoặc <td> để bảng thẳng hàng đúng cấu trúc?',
+    code: '<table border="1">\n  <tr>\n    <th rowspan="2">STT</th>\n    <th colspan="2">Thông tin</th>\n    <th rowspan="2">Ghi chú</th>\n  </tr>\n  <tr>\n    <!-- Hàng 2 viết bao nhiêu ô? -->\n  </tr>\n</table>',
+    options: [
+      '1 ô.',
+      '2 ô.',
+      '3 ô.',
+      '4 ô.'
+    ],
+    answer: 1,
+    explanation: 'Cột 1 (STT) và cột 4 (Ghi chú) đã bị rowspan="2" ở hàng 1 chiếm xuống hàng 2, nên hàng 2 chỉ còn đúng 2 cột ở giữa (2 ô).'
+  },
+  {
+    id: 'b9-20',
+    lessonId: 'bai-9',
+    number: 20,
+    prompt: 'Trong HTML, muốn gộp 2 ô liền kề nằm CÙNG MỘT HÀNG thành 1 ô rộng hơn theo chiều ngang, ta dùng thuộc tính nào?',
+    options: [
+      'rowspan="2"',
+      'colspan="2"',
+      'merge="2"',
+      'span="2"'
+    ],
+    answer: 1,
+    explanation: 'colspan gộp theo cột (trải ngang qua nhiều cột trên cùng 1 hàng); rowspan gộp theo hàng (kéo dọc xuống dưới).'
+  },
+  {
+    id: 'b9-21',
+    lessonId: 'bai-9',
+    number: 21,
+    prompt: 'Thuộc tính CSS nào giúp gộp hai đường viền kép giữa các ô kề nhau trong bảng thành một đường viền đơn gọn gàng?',
+    options: [
+      'border-collapse:collapse',
+      'border-style:single',
+      'table-border:none',
+      'cell-merge:solid'
+    ],
+    answer: 0,
+    explanation: 'border-collapse:collapse hợp nhất viền giữa các ô kề nhau thành một đường duy nhất.'
+  },
+  {
+    id: 'b9-22',
+    lessonId: 'bai-9',
+    number: 22,
+    prompt: 'Vì sao khi thiết lập độ rộng bảng (width), người ta thường ưu tiên dùng đơn vị % thay vì px?',
+    options: [
+      'Vì HTML5 không cho phép dùng px cho bảng.',
+      'Vì đơn vị % giúp bảng tự co giãn thích nghi theo nhiều kích thước màn hình (PC, điện thoại).',
+      'Vì dùng % giúp bảng tự động có đường viền màu xanh.',
+      'Vì đơn vị px chỉ dùng được cho thẻ <img>.'
+    ],
+    answer: 1,
+    explanation: 'Đơn vị % tỉ lệ theo vùng chứa nên hiển thị linh hoạt hơn trên các màn hình có độ rộng khác nhau.'
+  },
+  {
+    id: 'b9-23',
+    lessonId: 'bai-9',
+    number: 23,
+    prompt: 'Trong đoạn mã tạo danh sách lồng nhau, vị trí ĐÚNG để đặt danh sách con <ul> bên trong danh sách cha <ol> là gì?',
+    options: [
+      'Đặt bên trong cặp thẻ <li>...</li> của mục cha tương ứng.',
+      'Đặt bên ngoài sau thẻ đóng </ol>.',
+      'Đặt bên trong thẻ <head>.',
+      'Đặt ngang hàng trực tiếp giữa </ol> và </body>.'
+    ],
+    answer: 0,
+    explanation: 'Danh sách con luôn nằm trọn bên trong thẻ <li>...</li> của mục cha chứa nó.'
+  },
+  {
+    id: 'b9-24',
+    lessonId: 'bai-9',
+    number: 24,
+    prompt: 'Nhóm ba thẻ ngữ nghĩa nào giúp phân tách rõ phần đầu, phần thân dữ liệu và phần tổng kết của một bảng HTML?',
+    options: [
+      '<head>, <body>, <footer>',
+      '<thead>, <tbody>, <tfoot>',
+      '<caption>, <tr>, <td>',
+      '<top>, <mid>, <bottom>'
+    ],
+    answer: 1,
+    explanation: 'Trong bảng HTML, <thead> gom hàng tiêu đề đầu bảng, <tbody> gom các hàng dữ liệu chính và <tfoot> gom hàng tổng kết.'
+  },
+  // --- BÀI 10 (b10-13..b10-24) ---
+  {
+    id: 'b10-13',
+    lessonId: 'bai-10',
+    number: 13,
+    prompt: 'Thuộc tính nào của thẻ <a> giúp liên kết mở ra ở một tab (hoặc cửa sổ) trình duyệt mới?',
+    options: [
+      'target="_blank"',
+      'open="new"',
+      'href="_new"',
+      'mode="tab"'
+    ],
+    answer: 0,
+    explanation: 'Thuộc tính target="_blank" chỉ định trình duyệt mở tài nguyên đích trong một tab hoặc cửa sổ mới.'
+  },
+  {
+    id: 'b10-14',
+    lessonId: 'bai-10',
+    number: 14,
+    prompt: 'Một website có cấu trúc: web/index.html, web/images/logo.png và web/bai_tap/on_tap/de1.html. Từ tệp de1.html, đường dẫn tương đối đúng để chèn ảnh logo.png là gì?',
+    options: [
+      'images/logo.png',
+      '../images/logo.png',
+      '../../images/logo.png',
+      '/bai_tap/images/logo.png'
+    ],
+    answer: 2,
+    explanation: 'Từ web/bai_tap/on_tap/de1.html phải lùi 2 cấp (../../) để về thư mục web/, sau đó đi vào images/logo.png.'
+  },
+  {
+    id: 'b10-15',
+    lessonId: 'bai-10',
+    number: 15,
+    prompt: 'Câu lệnh nào tạo liên kết từ dòng chữ “Liên hệ” để mở ứng dụng gửi email tới địa chỉ hotro@truong.edu.vn?',
+    options: [
+      '<a href="hotro@truong.edu.vn">Liên hệ</a>',
+      '<a href="mailto:hotro@truong.edu.vn">Liên hệ</a>',
+      '<a email="hotro@truong.edu.vn">Liên hệ</a>',
+      '<mail href="hotro@truong.edu.vn">Liên hệ</mail>'
+    ],
+    answer: 1,
+    explanation: 'Giao thức mailto: trong thuộc tính href cho phép mở ứng dụng email mặc định với địa chỉ người nhận điền sẵn.'
+  },
+  {
+    id: 'b10-16',
+    lessonId: 'bai-10',
+    number: 16,
+    prompt: 'Cú pháp nào dùng để liên kết từ trang index.html tới đúng phần tử có id="thongbao" nằm trong một trang khác là tin_tuc.html (cùng thư mục)?',
+    options: [
+      '<a href="#tin_tuc.html/thongbao">Xem thông báo</a>',
+      '<a href="tin_tuc.html#thongbao">Xem thông báo</a>',
+      '<a href="tin_tuc.html" id="thongbao">Xem thông báo</a>',
+      '<a href="#thongbao">Xem thông báo</a>'
+    ],
+    answer: 1,
+    explanation: 'Khi trỏ tới id ở một trang khác, ghép tên tệp (hoặc đường dẫn) với dấu # và giá trị id: tin_tuc.html#thongbao.'
+  },
+  {
+    id: 'b10-17',
+    lessonId: 'bai-10',
+    number: 17,
+    prompt: 'Câu lệnh nào sau đây biến hình ảnh images/sun.png thành một siêu liên kết dẫn tới trang gioi_thieu.html?',
+    options: [
+      '<img src="images/sun.png" href="gioi_thieu.html">',
+      '<a href="gioi_thieu.html"><img src="images/sun.png" alt="Mặt trời"></a>',
+      '<a src="images/sun.png" href="gioi_thieu.html"></a>',
+      '<img href="images/sun.png" src="gioi_thieu.html">'
+    ],
+    answer: 1,
+    explanation: 'Muốn ảnh làm liên kết, đặt thẻ <img> nằm bên trong cặp thẻ <a href="...">...</a>.'
+  },
+  {
+    id: 'b10-18',
+    lessonId: 'bai-10',
+    number: 18,
+    prompt: 'Trên điện thoại di động, câu lệnh nào giúp người dùng nháy vào số điện thoại để mở màn hình quay số gọi trực tiếp?',
+    options: [
+      '<a href="call:0912345678">Gọi ngay</a>',
+      '<a href="tel:0912345678">Gọi ngay</a>',
+      '<a phone="0912345678">Gọi ngay</a>',
+      '<a href="http://0912345678">Gọi ngay</a>'
+    ],
+    answer: 1,
+    explanation: 'Giao thức tel: trong href được thiết bị di động nhận diện để thực hiện cuộc gọi.'
+  },
+  {
+    id: 'b10-19',
+    lessonId: 'bai-10',
+    number: 19,
+    prompt: 'Trong đường dẫn tương đối, kí hiệu ./ (một dấu chấm và dấu gạch chéo) biểu thị điều gì?',
+    options: [
+      'Lùi lên một thư mục cha.',
+      'Thư mục hiện tại chứa tệp HTML đang mở.',
+      'Thư mục gốc của ổ đĩa C:.',
+      'Trở về đầu trang web hiện tại.'
+    ],
+    answer: 1,
+    explanation: './ biểu thị thư mục hiện tại (ví dụ ./thong_tin.html tương đương thong_tin.html), còn ../ lùi lên 1 cấp thư mục cha.'
+  },
+  {
+    id: 'b10-20',
+    lessonId: 'bai-10',
+    number: 20,
+    prompt: 'Lỗi thường gặp nhất trong đoạn mã liên kết nội trang sau là gì?',
+    code: '<a href="CLBTT">Đi tới bảng CLB</a>\n...\n<table id="#CLBTT"></table>',
+    options: [
+      'Dùng nhầm thẻ <a> thay vì <link>.',
+      'Đặt nhầm dấu # ở id và thiếu dấu # ở thuộc tính href.',
+      'Không được đặt id trên thẻ <table>.',
+      'Tên id không được phép viết chữ in hoa.'
+    ],
+    answer: 1,
+    explanation: 'Đúng phải là href="#CLBTT" (có dấu #) và ở phần tử đích viết id="CLBTT" (KHÔNG có dấu #).'
+  },
+  {
+    id: 'b10-21',
+    lessonId: 'bai-10',
+    number: 21,
+    prompt: 'Vì sao không nên dùng đường dẫn tuyệt đối trỏ tới tệp cục bộ như C:\\Users\\Admin\\anh.png khi đưa website lên Internet?',
+    options: [
+      'Vì trình duyệt trên Internet không hỗ trợ tệp PNG.',
+      'Vì máy người xem khác không có tệp đó ở ổ C: trên máy họ nên ảnh bị lỗi.',
+      'Vì đường dẫn quá dài khiến tệp HTML bị xoá.',
+      'Vì Windows cấm mở tệp HTML có đường dẫn chứa dấu cách.'
+    ],
+    answer: 1,
+    explanation: 'Đường dẫn cục bộ C:\\... chỉ tồn tại trên máy tác giả; khi đưa lên web phải dùng đường dẫn tương đối tới thư mục ảnh trong dự án.'
+  },
+  {
+    id: 'b10-22',
+    lessonId: 'bai-10',
+    number: 22,
+    prompt: 'Từ tệp web/bai_tap/bai_tap_1.html, muốn liên kết tới tệp web/bai_tap/on_tap/bai_tap_on_tap.html, ta viết href như thế nào?',
+    options: [
+      'href="on_tap/bai_tap_on_tap.html"',
+      'href="../on_tap/bai_tap_on_tap.html"',
+      'href="../../on_tap/bai_tap_on_tap.html"',
+      'href="bai_tap/on_tap/bai_tap_on_tap.html"'
+    ],
+    answer: 0,
+    explanation: 'Thư mục on_tap nằm ngay trong bai_tap (cùng thư mục với bai_tap_1.html) nên chỉ cần viết on_tap/bai_tap_on_tap.html.'
+  },
+  {
+    id: 'b10-23',
+    lessonId: 'bai-10',
+    number: 23,
+    prompt: 'Phát biểu nào sau đây đúng về siêu văn bản (hypertext)?',
+    options: [
+      'Chỉ chứa văn bản thuần tuý, không thể chứa hình ảnh hay âm thanh.',
+      'Cho phép người đọc truy cập thông tin không tuần tự nhờ các siêu liên kết.',
+      'Bắt buộc đọc lần lượt từ trang đầu đến trang cuối như sách giấy.',
+      'Chỉ có thể tạo ra bằng phần mềm soạn thảo Word.'
+    ],
+    answer: 1,
+    explanation: 'Siêu văn bản tích hợp chữ, ảnh, đa phương tiện và siêu liên kết giúp chuyển nhanh giữa các nội dung một cách không tuần tự.'
+  },
+  {
+    id: 'b10-24',
+    lessonId: 'bai-10',
+    number: 24,
+    prompt: 'Đoạn mã nào sau đây SAI cú pháp thuộc tính khi tạo liên kết?',
+    options: [
+      '<a href="https://nxbgd.vn">NXB Giáo dục</a>',
+      '<a src="thong_tin.html">Thông tin</a>',
+      '<a href="#dau-trang">Về đầu trang</a>',
+      '<a href="../index.html">Trang chủ</a>'
+    ],
+    answer: 1,
+    explanation: 'Thẻ <a> bắt buộc dùng thuộc tính href để chỉ địa chỉ đích, KHÔNG dùng src.'
+  },
+  // --- BÀI 11 (b11-13..b11-24) ---
+  {
+    id: 'b11-13',
+    lessonId: 'bai-11',
+    number: 13,
+    prompt: 'Ảnh gốc có kích thước 1200 × 800 pixel (rộng × cao). Nếu chèn bằng <img src="banner.jpg" width="300"> (không đặt height), ảnh hiển thị kích thước nào?',
+    options: [
+      '300 × 800 pixel.',
+      '300 × 200 pixel.',
+      '300 × 300 pixel.',
+      '300 × 450 pixel.'
+    ],
+    answer: 1,
+    explanation: 'Chiều cao tự tính theo tỉ lệ gốc: 800 × (300 / 1200) = 200 pixel, vậy kích thước hiển thị là 300 × 200 pixel.'
+  },
+  {
+    id: 'b11-14',
+    lessonId: 'bai-11',
+    number: 14,
+    prompt: 'Ảnh gốc có kích thước 640 × 480 pixel. Nếu chỉ khai báo height="240" trên thẻ <img>, chiều rộng hiển thị sẽ là bao nhiêu?',
+    options: [
+      '640 pixel.',
+      '320 pixel.',
+      '180 pixel.',
+      '480 pixel.'
+    ],
+    answer: 1,
+    explanation: 'Chiều rộng tự tính theo tỉ lệ gốc: 640 × (240 / 480) = 320 pixel.'
+  },
+  {
+    id: 'b11-15',
+    lessonId: 'bai-11',
+    number: 15,
+    prompt: 'Thuộc tính boolean nào giúp video hoặc âm thanh tự động phát lại từ đầu khi kết thúc?',
+    options: [
+      'repeat',
+      'loop',
+      'replay',
+      'auto'
+    ],
+    answer: 1,
+    explanation: 'Thuộc tính loop (boolean) khiến trình phát <video> hoặc <audio> tự động phát lặp lại vô hạn.'
+  },
+  {
+    id: 'b11-16',
+    lessonId: 'bai-11',
+    number: 16,
+    prompt: 'Bộ ba định dạng tệp âm thanh phổ biến nhất được trình duyệt web hỗ trợ trực tiếp là gì?',
+    options: [
+      'mp3, wav, ogg.',
+      'mp4, avi, mkv.',
+      'psd, tiff, eps.',
+      'png, jpeg, gif.'
+    ],
+    answer: 0,
+    explanation: 'Âm thanh phổ biến trên web là mp3, wav, ogg; còn mp4, webm là định dạng video.'
+  },
+  {
+    id: 'b11-17',
+    lessonId: 'bai-11',
+    number: 17,
+    prompt: 'Trong thẻ <audio>, thuộc tính nào sau đây KHÔNG được hỗ trợ?',
+    options: [
+      'controls',
+      'autoplay',
+      'loop',
+      'poster'
+    ],
+    answer: 3,
+    explanation: 'Thẻ <audio> không có khung hình video nên KHÔNG hỗ trợ width, height và poster.'
+  },
+  {
+    id: 'b11-18',
+    lessonId: 'bai-11',
+    number: 18,
+    prompt: 'Khi muốn video tự động phát trên Google Chrome mà không bị trình duyệt chặn, nên bổ sung thuộc tính nào đi kèm autoplay?',
+    options: [
+      'muted',
+      'alt',
+      'target',
+      'poster'
+    ],
+    answer: 0,
+    explanation: 'Chrome và đa số trình duyệt hiện đại chỉ cho phép tự phát <video autoplay> khi có kèm thuộc tính muted (tắt tiếng mặc định).'
+  },
+  {
+    id: 'b11-19',
+    lessonId: 'bai-11',
+    number: 19,
+    prompt: 'Cho hai thẻ sau. Khi người dùng nháy vào liên kết “Tin tức”, trang tin.html sẽ hiển thị ở đâu?',
+    code: '<a href="tin.html" target="noi_dung">Tin tức</a>\n<iframe name="noi_dung" src="trang_dau.html" width="100%" height="300"></iframe>',
+    options: [
+      'Mở ra ở một tab trình duyệt hoàn toàn mới.',
+      'Thay thế toàn bộ trang web hiện tại.',
+      'Hiển thị ngay bên trong khung iframe có name="noi_dung".',
+      'Tải tệp tin.html về máy tính.'
+    ],
+    answer: 2,
+    explanation: 'Vì target="noi_dung" của thẻ <a> khớp chính xác với name="noi_dung" của <iframe> nên trang đích mở ngay trong khung đó.'
+  },
+  {
+    id: 'b11-20',
+    lessonId: 'bai-11',
+    number: 20,
+    prompt: 'Định dạng ảnh nào sau đây CẦN chuyển đổi sang PNG, JPEG hoặc WebP trước khi đưa lên trang web?',
+    options: [
+      'WebP.',
+      'PNG.',
+      'TIFF hoặc PSD.',
+      'GIF.'
+    ],
+    answer: 2,
+    explanation: 'Các định dạng như TIFF, EPS, PSD không được trình duyệt hỗ trợ hiển thị trực tiếp qua thẻ <img>.'
+  },
+  {
+    id: 'b11-21',
+    lessonId: 'bai-11',
+    number: 21,
+    prompt: 'Mục đích chính của việc đặt nhiều thẻ <source> bên trong <video> hoặc <audio> là gì?',
+    options: [
+      'Phát đồng thời nhiều video khác nhau xếp chồng lên nhau.',
+      'Cung cấp nhiều định dạng tệp dự phòng để trình duyệt tự chọn định dạng nó hỗ trợ.',
+      'Tăng gấp đôi độ phân giải khung hình.',
+      'Tự động chuyển đổi tệp mp4 sang mp3.'
+    ],
+    answer: 1,
+    explanation: 'Khi khai báo nhiều <source> (vd mp4 và webm), trình duyệt sẽ chọn tệp đầu tiên có định dạng tương thích để phát.'
+  },
+  {
+    id: 'b11-22',
+    lessonId: 'bai-11',
+    number: 22,
+    prompt: 'Đặc điểm nào sau đây mô tả đúng về thuộc tính boolean (như controls, muted, loop) trong HTML5?',
+    options: [
+      'Bắt buộc gán giá trị số nguyên từ 1 đến 10.',
+      'Chỉ cần ghi tên thuộc tính trong thẻ mở là được kích hoạt.',
+      'Phải viết ở thẻ đóng thay vì thẻ mở.',
+      'Chỉ dùng được trong thẻ <head>.'
+    ],
+    answer: 1,
+    explanation: 'Với thuộc tính boolean, sự có mặt của tên thuộc tính trong thẻ mở (ví dụ <video src="a.mp4" controls muted>) sẽ bật tính năng đó.'
+  },
+  {
+    id: 'b11-23',
+    lessonId: 'bai-11',
+    number: 23,
+    prompt: 'Trường hợp nào sau đây sử dụng thẻ <iframe> là phù hợp nhất?',
+    options: [
+      'Chèn một biểu tượng ảnh nhỏ cạnh tiêu đề bài viết.',
+      'Nhúng bản đồ Google Maps hoặc video YouTube vào bên trong một trang web.',
+      'Tạo bảng điểm có gộp ô.',
+      'In đậm một từ khoá trong đoạn văn.'
+    ],
+    answer: 1,
+    explanation: '<iframe> tạo khung nội tuyến để hiển thị tài nguyên hoặc trang web khác (như bản đồ, video YouTube, trang con) ngay trong trang hiện tại.'
+  },
+  {
+    id: 'b11-24',
+    lessonId: 'bai-11',
+    number: 24,
+    prompt: 'Phát biểu nào sau đây về thẻ <img> là ĐÚNG?',
+    options: [
+      '<img> là thẻ đôi, bắt buộc phải có thẻ đóng </img>.',
+      '<img> là thẻ đơn, hiển thị nội tuyến ngay trên dòng văn bản mà không tự ngắt dòng.',
+      'Nếu thiếu thuộc tính alt, trình duyệt sẽ từ chối hiển thị ảnh.',
+      'Thuộc tính width và height của <img> luôn tính theo đơn vị cm.'
+    ],
+    answer: 1,
+    explanation: '<img> là thẻ đơn nội tuyến (inline), thuộc tính bắt buộc là src, còn alt rất nên có nhưng thiếu vẫn hiển thị ảnh khi đường dẫn đúng.'
   }
 ];
 
@@ -1325,6 +2347,401 @@ window.OnTin.TRUE_FALSE = [
         text: 'Định dạng ảnh TIFF và EPS có thể chèn trực tiếp vào thẻ <img> trên mọi trình duyệt mà không cần chuyển đổi.',
         answer: false,
         explanation: 'Sai. TIFF và EPS cần chuyển sang các định dạng trình duyệt hỗ trợ như PNG, JPEG, GIF hoặc WebP.'
+      }
+    ]
+  },
+  // --- BÀI 6 (tf-6-3, tf-6-4) ---
+  {
+    id: 'tf-6-3',
+    lessonId: 'bai-6',
+    number: 3,
+    stem: 'Tìm hiểu Bộ quy tắc ứng xử trên mạng xã hội (Quyết định số 874/QĐ-BTTTT ngày 17/6/2021), một học sinh nêu ra 4 nhận định sau:',
+    statements: [
+      {
+        key: 'a',
+        text: 'Bốn quy tắc chung trong QĐ 874 gồm: Tôn trọng/tuân thủ pháp luật, Lành mạnh, An toàn/bảo mật thông tin và Trách nhiệm.',
+        answer: true,
+        explanation: 'Đúng. Đây chính là 4 quy tắc chung cốt lõi được ban hành trong QĐ 874/QĐ-BTTTT.'
+      },
+      {
+        key: 'b',
+        text: 'Khi sử dụng tài khoản ẩn danh trên mạng xã hội, người dùng không cần chịu trách nhiệm về nội dung mình đăng tải.',
+        answer: false,
+        explanation: 'Sai. Theo quy tắc Trách nhiệm, mỗi cá nhân vẫn phải chịu trách nhiệm về hành vi và phát ngôn của mình trên không gian mạng.'
+      },
+      {
+        key: 'c',
+        text: 'Nhận được tin nhắn lạ báo trúng thưởng lớn kèm đường link yêu cầu nhập mã OTP, việc kiểm chứng nguồn tin và từ chối cung cấp OTP là hành vi an toàn.',
+        answer: true,
+        explanation: 'Đúng. Không bấm link lạ và bảo mật tuyệt đối mã OTP giúp phòng tránh lừa đảo chiếm đoạt tài khoản.'
+      },
+      {
+        key: 'd',
+        text: 'Nên chia sẻ ngay các bài viết có tiêu đề giật gân về dịch bệnh để cảnh báo người thân trước khi chờ cơ quan chức năng xác minh.',
+        answer: false,
+        explanation: 'Sai. Cần kiểm chứng độ chính xác từ nguồn chính thống trước khi đăng hoặc chia sẻ để tránh lan truyền tin giả.'
+      }
+    ]
+  },
+  {
+    id: 'tf-6-4',
+    lessonId: 'bai-6',
+    number: 4,
+    stem: 'Trong nhóm chat lớp học, một bạn bị tài khoản khác đăng ảnh chế giễu ngoại hình và nhiều bạn định hùa theo bình luận. Xét các nhận định sau:',
+    statements: [
+      {
+        key: 'a',
+        text: 'Hành vi tự ý chế ảnh ngoại hình của bạn rồi đăng lên nhóm để trêu đùa là thiếu tôn trọng và vi phạm tính nhân văn.',
+        answer: true,
+        explanation: 'Đúng. Điều này xâm phạm danh dự, quyền riêng tư và gây tổn thương tinh thần cho người khác.'
+      },
+      {
+        key: 'b',
+        text: 'Nếu bạn bị chế ảnh muốn đáp trả, cách tốt nhất là dùng lời lẽ nặng nề hơn và viết TOÀN BỘ BẰNG CHỮ IN HOA.',
+        answer: false,
+        explanation: 'Sai. Trả đũa bằng lời lẽ xúc phạm và chữ in hoa chỉ khiến mâu thuẫn leo thang; nên lưu bằng chứng, báo cáo và nhờ thầy cô/phụ huynh hỗ trợ.'
+      },
+      {
+        key: 'c',
+        text: 'Đặt mình vào hoàn cảnh của bạn bị trêu đùa để gửi lời động viên kịp thời là biểu hiện của sự thấu hiểu và hỗ trợ.',
+        answer: true,
+        explanation: 'Đúng. Thấu hiểu là cảm nhận khó khăn của người khác; hỗ trợ là động viên, giúp đỡ kịp thời.'
+      },
+      {
+        key: 'd',
+        text: 'Vì nhóm chat chỉ có học sinh trong lớp nên việc chụp màn hình gửi cho trường khác xem không ảnh hưởng đến quyền riêng tư.',
+        answer: false,
+        explanation: 'Sai. Chia sẻ nội dung trò chuyện riêng hoặc hình ảnh cá nhân sang bên thứ ba khi chưa được phép vẫn vi phạm quyền riêng tư.'
+      }
+    ]
+  },
+  // --- BÀI 7 (tf-7-3, tf-7-4) ---
+  {
+    id: 'tf-7-3',
+    lessonId: 'bai-7',
+    number: 3,
+    stem: 'Cho đoạn mã HTML sau của một trang web câu lạc bộ Tin học:',
+    code: '<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset="utf-8">\n    <title>CLB Tin học</title>\n  </head>\n  <body>\n    <header><h1>CLB Tin học 12</h1></header>\n    <main>\n      <div>\n        <p>Lịch sinh hoạt: <strong>Thứ Bảy</strong></p>\n        <hr>\n        <p>Phòng máy số 2</p>\n      </div>\n    </main>\n    <footer>Liên hệ tổ Tin học</footer>\n  </body>\n</html>',
+    statements: [
+      {
+        key: 'a',
+        text: 'Trong cây phần tử HTML của trang trên, nút gốc là <!DOCTYPE html>.',
+        answer: false,
+        explanation: 'Sai. <!DOCTYPE html> chỉ là dòng khai báo chuẩn HTML5; nút gốc của cây phần tử là <html>.'
+      },
+      {
+        key: 'b',
+        text: 'Ba phần tử <header>, <main> và <footer> là các phần tử anh em vì có cùng cha trực tiếp là <body>.',
+        answer: true,
+        explanation: 'Đúng. Cả ba đều nằm trực tiếp ngay dưới phần tử <body>.'
+      },
+      {
+        key: 'c',
+        text: 'Phần tử <div> có đúng 3 phần tử con trực tiếp là hai thẻ <p> và một thẻ đơn <hr>.',
+        answer: true,
+        explanation: 'Đúng. Khi đếm con trực tiếp của <div> phải tính cả thẻ đơn <hr>; thẻ <strong> là con của <p>, không phải con trực tiếp của <div>.'
+      },
+      {
+        key: 'd',
+        text: 'Phần tử <strong> là phần tử con trực tiếp của phần tử <main>.',
+        answer: false,
+        explanation: 'Sai. <strong> là con trực tiếp của <p> và chỉ là con cháu gián tiếp của <div>, <main>, <body>, <html>.'
+      }
+    ]
+  },
+  {
+    id: 'tf-7-4',
+    lessonId: 'bai-7',
+    number: 4,
+    stem: 'Xét một số phát biểu về cú pháp, thẻ đơn/thẻ đôi và công cụ soạn thảo HTML:',
+    statements: [
+      {
+        key: 'a',
+        text: 'Đoạn mã <!-- Ghi chú cuối kì --> sẽ được trình duyệt hiển thị ở cuối trang dưới dạng chữ in nghiêng.',
+        answer: false,
+        explanation: 'Sai. Chú thích HTML hoàn toàn không hiển thị trên cửa sổ trình duyệt.'
+      },
+      {
+        key: 'b',
+        text: 'Trong HTML, các thẻ <br>, <hr>, <img>, <meta> đều là thẻ đơn.',
+        answer: true,
+        explanation: 'Đúng. Những thẻ này không có thẻ đóng và không chứa phần tử con.'
+      },
+      {
+        key: 'c',
+        text: 'Có thể lồng thẻ <em> bên trong <title> để làm tên tab trình duyệt hiển thị in nghiêng.',
+        answer: false,
+        explanation: 'Sai. Phần tử <title> chỉ được phép chứa văn bản thuần, không chứa phần tử HTML con.'
+      },
+      {
+        key: 'd',
+        text: 'Tệp văn bản thuần tạo bởi Notepad++ có thể lưu với phần mở rộng .html hoặc .htm để mở trực tiếp bằng trình duyệt.',
+        answer: true,
+        explanation: 'Đúng. Trình duyệt web đọc và hiển thị trực tiếp các tệp HTML có đuôi .html hoặc .htm.'
+      }
+    ]
+  },
+  // --- BÀI 8 (tf-8-3, tf-8-4) ---
+  {
+    id: 'tf-8-3',
+    lessonId: 'bai-8',
+    number: 3,
+    stem: 'Cho đoạn mã HTML định dạng bằng thuộc tính style sau đây:',
+    code: '<div style="color:blue;font-family:Arial;font-size:16px">\n  <h2>Thông báo <span style="color:rgb(255,0,0)">quan trọng</span></h2>\n  <p>Lớp 12A thi vào ngày <mark>15/01</mark>.</p>\n  <p style="text-align:center">Công thức: H<sub>2</sub>O và E = mc<sup>2</sup></p>\n</div>',
+    statements: [
+      {
+        key: 'a',
+        text: 'Cụm từ “quan trọng” hiển thị màu đỏ vì thuộc tính color khai báo trực tiếp ở <span> ghi đè màu xanh dương kế thừa từ <div>.',
+        answer: true,
+        explanation: 'Đúng. rgb(255,0,0) là màu đỏ và quy tắc của phần tử con được ưu tiên hơn style kế thừa từ cha.'
+      },
+      {
+        key: 'b',
+        text: 'Việc dùng thẻ <span> cho chữ “quan trọng” sẽ buộc cụm từ này tự động ngắt xuống dòng mới.',
+        answer: false,
+        explanation: 'Sai. <span> là phần tử nội tuyến (inline), hiển thị liên tiếp trên cùng một dòng.'
+      },
+      {
+        key: 'c',
+        text: 'Hai đoạn <p> bên trong <div> kế thừa phông chữ Arial và màu xanh dương từ <div>.',
+        answer: true,
+        explanation: 'Đúng. Các thuộc tính như color, font-family, font-size có tính kế thừa xuống phần tử con.'
+      },
+      {
+        key: 'd',
+        text: 'Trong công thức E = mc<sup>2</sup>, số 2 được hiển thị nhỏ hơn và nằm thấp xuống phía dưới dòng chữ.',
+        answer: false,
+        explanation: 'Sai. <sup> tạo chỉ số trên (mũ); còn <sub> mới tạo chỉ số dưới (như số 2 trong H₂O).'
+      }
+    ]
+  },
+  {
+    id: 'tf-8-4',
+    lessonId: 'bai-8',
+    number: 4,
+    stem: 'Xét các nhận định sau về thẻ định dạng văn bản và thuộc tính style trong HTML5:',
+    statements: [
+      {
+        key: 'a',
+        text: 'Trong HTML5, thẻ <strong> và <em> được khuyến khích hơn <b> và <i> vì mang thêm ý nghĩa nhấn mạnh ngữ nghĩa.',
+        answer: true,
+        explanation: 'Đúng. <strong> và <em> giúp công cụ tìm kiếm và trình đọc màn hình hiểu được nội dung cần nhấn mạnh.'
+      },
+      {
+        key: 'b',
+        text: 'Bên trong thuộc tính style="...", các cặp thuộc tính và giá trị được ngăn cách với nhau bằng dấu phẩy (,).',
+        answer: false,
+        explanation: 'Sai. Tên thuộc tính và giá trị cách nhau bởi dấu hai chấm (:), các cặp khai báo cách nhau bởi dấu chấm phẩy (;).'
+      },
+      {
+        key: 'c',
+        text: 'Cú pháp <p style="text-align:right;background-color:#eff6ff">...</p> dùng đúng chuẩn CSS để căn phải và đặt màu nền.',
+        answer: true,
+        explanation: 'Đúng. text-align:right căn phải và background-color:#eff6ff tô nền bằng mã màu Hex.'
+      },
+      {
+        key: 'd',
+        text: 'Các thẻ tiêu đề <h1>, <h2>, ..., <h6> càng tăng số thứ tự thì cỡ chữ mặc định và mức độ quan trọng càng lớn.',
+        answer: false,
+        explanation: 'Sai. <h1> quan trọng nhất và cỡ chữ lớn nhất; càng tăng số đến <h6> thì càng nhỏ dần.'
+      }
+    ]
+  },
+  // --- BÀI 9 (tf-9-3, tf-9-4) ---
+  {
+    id: 'tf-9-3',
+    lessonId: 'bai-9',
+    number: 3,
+    stem: 'Cho đoạn mã tạo bảng tổng hợp điểm kiểm tra cuối kì sau:',
+    code: '<table border="1" style="width:90%;border-collapse:collapse">\n  <caption>Tổng hợp điểm cuối kì 1</caption>\n  <thead>\n    <tr>\n      <th rowspan="2">Tổ</th>\n      <th colspan="2">Điểm trung bình</th>\n    </tr>\n    <tr>\n      <th>Tin học</th>\n      <th>Toán</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Tổ 1</td><td>8.8</td><td>8.5</td></tr>\n  </tbody>\n</table>',
+    statements: [
+      {
+        key: 'a',
+        text: 'Thẻ <caption> đặt đúng vị trí ngay sau thẻ mở <table> nên “Tổng hợp điểm cuối kì 1” là tiêu đề của bảng.',
+        answer: true,
+        explanation: 'Đúng. <caption> phải nằm bên trong <table> và trước các hàng <tr>.'
+      },
+      {
+        key: 'b',
+        text: 'Hàng thứ hai trong <thead> chỉ có 2 thẻ <th> là thiếu một cột và làm lệch cấu trúc bảng.',
+        answer: false,
+        explanation: 'Sai. Bảng có 3 cột; cột 1 (Tổ) ở hàng 1 đã dùng rowspan="2" chiếm xuống hàng 2 nên hàng 2 chỉ viết đúng 2 thẻ <th>.'
+      },
+      {
+        key: 'c',
+        text: 'Thuộc tính border-collapse:collapse giúp các đường viền kép kề nhau gộp lại thành một đường viền đơn gọn hơn.',
+        answer: true,
+        explanation: 'Đúng. border-collapse:collapse hợp nhất viền các ô liền kề.'
+      },
+      {
+        key: 'd',
+        text: 'Trong bảng HTML, colspan="2" có tác dụng kéo dài một ô xuống 2 hàng theo chiều dọc.',
+        answer: false,
+        explanation: 'Sai. colspan gộp theo cột (chiều ngang); gộp theo hàng (chiều dọc) là rowspan.'
+      }
+    ]
+  },
+  {
+    id: 'tf-9-4',
+    lessonId: 'bai-9',
+    number: 4,
+    stem: 'Xét các đoạn mã tạo danh sách HTML sau đây:',
+    code: '<ol type="I" start="2">\n  <li>HTML cơ bản\n    <ul style="list-style-type:square">\n      <li>Thẻ đôi</li>\n      <li>Thẻ đơn</li>\n    </ul>\n  </li>\n  <li>Liên kết</li>\n</ol>',
+    statements: [
+      {
+        key: 'a',
+        text: 'Mục “HTML cơ bản” được đánh số là II và mục “Liên kết” được đánh số là III.',
+        answer: true,
+        explanation: 'Đúng. type="I" dùng số La Mã in hoa và start="2" bắt đầu từ 2, tức là II rồi tới III.'
+      },
+      {
+        key: 'b',
+        text: 'Hai mục con “Thẻ đôi” và “Thẻ đơn” hiển thị kí hiệu đầu dòng là hình vuông.',
+        answer: true,
+        explanation: 'Đúng. list-style-type:square đặt kí hiệu đầu dòng hình vuông cho <ul>.'
+      },
+      {
+        key: 'c',
+        text: 'Muốn đổi kí tự đầu dòng của <ul> thành hình tròn rỗng, chỉ cần viết <ul type="circle"> mà không cần list-style-type là cách chuẩn HTML5.',
+        answer: false,
+        explanation: 'Sai. Trong HTML5 chuẩn, kiểu đầu dòng của <ul> chỉnh bằng style="list-style-type:circle" (cũng như disc, square, none).'
+      },
+      {
+        key: 'd',
+        text: 'Danh sách mô tả <dl> sử dụng hai thẻ <th> và <td> để lần lượt ghi thuật ngữ và giải thích.',
+        answer: false,
+        explanation: 'Sai. <th> và <td> là thẻ của bảng; danh sách mô tả <dl> dùng <dt> và <dd>.'
+      }
+    ]
+  },
+  // --- BÀI 10 (tf-10-3, tf-10-4) ---
+  {
+    id: 'tf-10-3',
+    lessonId: 'bai-10',
+    number: 3,
+    stem: 'Một website học tập có cây thư mục như sau: web/index.html, web/CLB.html (chứa <section id="bongda">), web/images/banner.png và web/tai_lieu/hk1/on_tap.html. Xét các liên kết viết trong tệp on_tap.html:',
+    statements: [
+      {
+        key: 'a',
+        text: 'Để quay về trang web/index.html, cần viết <a href="../../index.html">Trang chủ</a>.',
+        answer: true,
+        explanation: 'Đúng. Từ web/tai_lieu/hk1/on_tap.html phải lùi 2 cấp (../../) mới về tới thư mục web/.'
+      },
+      {
+        key: 'b',
+        text: 'Để mở đúng mục id="bongda" trong trang web/CLB.html, có thể viết <a href="../../CLB.html#bongda">CLB Bóng đá</a>.',
+        answer: true,
+        explanation: 'Đúng. Ghép đường dẫn tương đối tới tệp CLB.html với dấu # và tên id đích.'
+      },
+      {
+        key: 'c',
+        text: 'Để chèn ảnh web/images/banner.png làm liên kết về trang chủ, viết <a href="../index.html"><img src="../images/banner.png"></a>.',
+        answer: false,
+        explanation: 'Sai. Chỉ lùi 1 cấp (../) mới tới web/tai_lieu/, chưa tới web/; phải dùng ../../ cho cả href và src.'
+      },
+      {
+        key: 'd',
+        text: 'Liên kết tới trang ngoài https://hanhtrangso.nxbgd.vn nên dùng đường dẫn tương đối để tránh phải gõ https://.',
+        answer: false,
+        explanation: 'Sai. Tài nguyên nằm trên máy chủ khác bắt buộc dùng đường dẫn tuyệt đối có đủ giao thức http:// hoặc https://.'
+      }
+    ]
+  },
+  {
+    id: 'tf-10-4',
+    lessonId: 'bai-10',
+    number: 4,
+    stem: 'Xét các phát biểu về cú pháp và thuộc tính thường dùng của thẻ liên kết <a>:',
+    statements: [
+      {
+        key: 'a',
+        text: 'Thuộc tính target="_blank" trong thẻ <a> giúp trang đích mở ra ở một tab trình duyệt mới.',
+        answer: true,
+        explanation: 'Đúng. Đây là giá trị chuẩn để mở liên kết trong tab/cửa sổ mới.'
+      },
+      {
+        key: 'b',
+        text: 'Câu lệnh <a href="mailto:giaovien@truong.edu.vn">Gửi thư</a> sẽ mở ứng dụng email để soạn thư gửi tới địa chỉ đó.',
+        answer: true,
+        explanation: 'Đúng. Giao thức mailto: hỗ trợ liên kết gửi thư điện tử.'
+      },
+      {
+        key: 'c',
+        text: 'Khi liên kết tới một vị trí trong cùng trang, ta phải viết dấu # ở cả href="#muc1" lẫn thuộc tính đích id="#muc1".',
+        answer: false,
+        explanation: 'Sai. Chỉ viết dấu # ở href="#muc1"; còn ở phần tử đích chỉ ghi id="muc1" (không có #).'
+      },
+      {
+        key: 'd',
+        text: 'Thẻ <a> dùng thuộc tính src để khai báo đường dẫn trang web cần chuyển tới.',
+        answer: false,
+        explanation: 'Sai. Thẻ <a> dùng thuộc tính href; src dùng cho <img>, <video>, <audio>, <iframe>.'
+      }
+    ]
+  },
+  // --- BÀI 11 (tf-11-3, tf-11-4) ---
+  {
+    id: 'tf-11-3',
+    lessonId: 'bai-11',
+    number: 3,
+    stem: 'Cho đoạn mã chèn ảnh, âm thanh và video vào trang giới thiệu trường học:',
+    code: '<img src="images/1.png" alt="Chiếc lá" width="360">\n<audio src="nhac_nen.mp3" controls loop></audio>\n<video width="480" height="270" controls autoplay muted>\n  <source src="clip.mp4" type="video/mp4">\n  <source src="clip.webm" type="video/webm">\n</video>',
+    statements: [
+      {
+        key: 'a',
+        text: 'Nếu ảnh gốc images/1.png có kích thước 720 × 450 pixel thì khi chỉ đặt width="360", ảnh sẽ hiển thị đúng kích thước 360 × 225 pixel.',
+        answer: true,
+        explanation: 'Đúng. Chiều cao mới = 450 × (360 / 720) = 225 pixel, giữ nguyên tỉ lệ ảnh gốc.'
+      },
+      {
+        key: 'b',
+        text: 'Thuộc tính loop trên thẻ <audio> giúp bản nhạc tự động phát lại từ đầu sau khi kết thúc.',
+        answer: true,
+        explanation: 'Đúng. loop là thuộc tính boolean bật chế độ phát lặp lại.'
+      },
+      {
+        key: 'c',
+        text: 'Trên Google Chrome, việc bổ sung muted đi kèm autoplay giúp video có thể tự động phát khi mở trang.',
+        answer: true,
+        explanation: 'Đúng. Chrome thường chặn video tự phát nếu có tiếng, nên cần đi kèm muted.'
+      },
+      {
+        key: 'd',
+        text: 'Việc đặt hai thẻ <source> bên trong <video> sẽ làm hai đoạn video clip.mp4 và clip.webm phát cùng một lúc.',
+        answer: false,
+        explanation: 'Sai. Trình duyệt chỉ phát MỘT tệp đầu tiên mà nó hỗ trợ định dạng; thẻ <source> còn lại dùng làm phương án dự phòng.'
+      }
+    ]
+  },
+  {
+    id: 'tf-11-4',
+    lessonId: 'bai-11',
+    number: 4,
+    stem: 'Xét các phát biểu về khung nội tuyến <iframe> và cách phối hợp với liên kết:',
+    statements: [
+      {
+        key: 'a',
+        text: 'Có thể dùng <iframe> để nhúng bản đồ Google Maps hoặc trang HTML con hiển thị ngay bên trong trang hiện tại.',
+        answer: true,
+        explanation: 'Đúng. <iframe> tạo khung nhìn nội tuyến để hiển thị tài nguyên web khác trong trang.'
+      },
+      {
+        key: 'b',
+        text: 'Đường dẫn tài nguyên ban đầu cần hiển thị trong <iframe> được khai báo bằng thuộc tính href.',
+        answer: false,
+        explanation: 'Sai. <iframe> dùng thuộc tính src, không phải href.'
+      },
+      {
+        key: 'c',
+        text: 'Nếu <iframe name="khung_xem"> đi kèm <a href="bando.html" target="khung_xem">Bản đồ</a> thì khi nháy vào liên kết, trang bando.html mở trong khung đó.',
+        answer: true,
+        explanation: 'Đúng. Thuộc tính target của thẻ <a> phải trùng khớp với thuộc tính name của <iframe>.'
+      },
+      {
+        key: 'd',
+        text: 'Chiều rộng và chiều cao của <iframe> chỉ chấp nhận đơn vị pixel (px), không được viết theo phần trăm (%).',
+        answer: false,
+        explanation: 'Sai. Thuộc tính width của <iframe> chấp nhận cả pixel lẫn phần trăm (ví dụ width="80%").'
       }
     ]
   }

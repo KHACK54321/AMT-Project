@@ -11,11 +11,13 @@
     theoryLessonId: 'bai-6',
     quizFilter: 'all',
     quizType: 'mcq',
+    quizSearch: '',
     quizOrder: [],
     quizMcqAnswers: {},
     quizTfChoices: {},
     quizTfChecked: {},
     labSelectedId: 'lab-7-1',
+    labMobileTab: 'code',
     sandboxCode: OnTin.SANDBOX_DEFAULT,
     labHintCount: {},
     labGradeResult: {},
@@ -24,12 +26,16 @@
     mistakeTfChecked: {},
     exam: null,
     examReviewFilter: 'all',
+    examPaletteOpen: false,
     resetArmed: false
   };
 
   var examIntervalId = null;
   var previewTimerId = null;
+  var searchTimerId = null;
   var confirmCallback = null;
+  var lastPresenceState = { online: 1, totalVisits: null, status: 'connecting' };
+  var THEME_META_COLORS = { light: '#f4f6fb', dark: '#0b1120', sepia: '#f3ead8' };
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -112,11 +118,85 @@
       badge.classList.add('hidden');
     }
 
-    var navItems = document.querySelectorAll('.nav-item');
+    var navItems = document.querySelectorAll('.nav-item, .bottom-nav-item');
     for (var i = 0; i < navItems.length; i++) {
       var isCur = navItems[i].getAttribute('data-view') === appState.view;
       navItems[i].classList.toggle('active', isCur);
     }
+  }
+
+  function resolveTheme(pref) {
+    if (pref === 'system') {
+      try {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch (_e) {
+        return 'light';
+      }
+    }
+    return pref === 'dark' || pref === 'sepia' ? pref : 'light';
+  }
+
+  function applyAppearance(prefs) {
+    var root = document.documentElement;
+    var resolved = resolveTheme(prefs.theme);
+    root.dataset.theme = resolved;
+    root.dataset.themePref = prefs.theme;
+    root.dataset.fontSize = prefs.fontSize;
+    root.classList.toggle('sidebar-is-collapsed', Boolean(prefs.sidebarCollapsed));
+
+    var meta = document.getElementById('meta-theme-color');
+    if (meta && THEME_META_COLORS[resolved]) {
+      meta.setAttribute('content', THEME_META_COLORS[resolved]);
+    }
+
+    var themeBtns = document.querySelectorAll('[data-theme-choice]');
+    for (var i = 0; i < themeBtns.length; i++) {
+      themeBtns[i].classList.toggle('active', themeBtns[i].getAttribute('data-theme-choice') === prefs.theme);
+    }
+    var fontBtns = document.querySelectorAll('[data-font-choice]');
+    for (var j = 0; j < fontBtns.length; j++) {
+      fontBtns[j].classList.toggle('active', fontBtns[j].getAttribute('data-font-choice') === prefs.fontSize);
+    }
+  }
+
+  function updatePresenceUi(pState) {
+    if (pState) lastPresenceState = pState;
+    var st = lastPresenceState;
+    var onlineText = String(st.online || 1);
+    var visitsText = typeof st.totalVisits === 'number' ? st.totalVisits.toLocaleString('vi-VN') : '—';
+    var statusLabel = st.status === 'live'
+      ? 'Đang xem trực tiếp'
+      : (st.status === 'local' ? 'Đang mở cục bộ' : (st.status === 'offline' ? 'Đang ngoại tuyến' : 'Đang kết nối'));
+
+    var el;
+    el = document.getElementById('presence-online-sidebar');
+    if (el) el.textContent = onlineText;
+    el = document.getElementById('presence-online-mobile');
+    if (el) el.textContent = onlineText;
+    el = document.getElementById('presence-online-dash');
+    if (el) el.textContent = onlineText;
+    el = document.getElementById('presence-visits-sidebar');
+    if (el) el.textContent = visitsText;
+    el = document.getElementById('presence-visits-dash');
+    if (el) el.textContent = visitsText !== '—' ? ('Tổng lượt: ' + visitsText) : 'Đang tải lượt xem';
+    el = document.getElementById('presence-status-text');
+    if (el) el.textContent = statusLabel;
+
+    var dotIds = ['presence-dot-sidebar', 'presence-dot-mobile', 'presence-dot-dash'];
+    for (var i = 0; i < dotIds.length; i++) {
+      var dot = document.getElementById(dotIds[i]);
+      if (dot) {
+        dot.className = 'live-dot ' + (st.status || 'connecting');
+      }
+    }
+  }
+
+  function setExamPaletteOpen(isOpen) {
+    appState.examPaletteOpen = Boolean(isOpen);
+    var pal = document.getElementById('exam-palette');
+    var bd = document.getElementById('palette-backdrop');
+    if (pal) pal.classList.toggle('open', appState.examPaletteOpen);
+    if (bd) bd.classList.toggle('open', appState.examPaletteOpen);
   }
 
   function openConfirm(title, message, okLabel, onConfirm) {
@@ -201,7 +281,7 @@
       bannerBtnLabel = 'Mở bài thực hành';
     } else {
       bannerTitle = 'Đã phủ đủ lý thuyết và thực hành — sẵn sàng thi thử';
-      bannerDesc = 'Làm đề trộn 45 phút (28 câu nhiều lựa chọn + 3 câu Đúng/Sai) để giữ vững mức 10 điểm.';
+      bannerDesc = 'Làm đề trộn 45 phút (24 câu trắc nghiệm + 4 câu Đúng/Sai) để giữ vững mức 10 điểm.';
       bannerAction = 'go-exam';
       bannerBtnLabel = 'Làm đề thi thử';
     }
@@ -247,17 +327,18 @@
       '<div class="page-wrap">' +
         '<div class="page-head">' +
           '<div>' +
-            '<h1>Ôn thi Giữa học kì 1 — Tin học 12</h1>' +
-            '<p class="page-subtitle">Bám sát 6 bài trọng tâm (Bài 6 đến Bài 11): lý thuyết, 72 câu trắc nghiệm, 12 câu Đúng/Sai và 10 bài thực hành HTML.</p>' +
+            '<h1>Ôn thi Cuối học kì 1 — Tin học 12</h1>' +
+            '<p class="page-subtitle">Bám sát 6 bài trọng tâm (Bài 6 đến Bài 11): lý thuyết, ' + MCQS.length + ' câu trắc nghiệm, ' + TRUE_FALSE.length + ' câu Đúng/Sai và ' + LABS.length + ' bài thực hành HTML.</p>' +
           '</div>' +
           '<button type="button" class="btn btn-primary" data-dash-action="go-exam">Thi thử 45 phút</button>' +
         '</div>' +
         '<section class="stats-grid">' +
           '<div class="stat-card"><div class="stat-label">Tiến độ chung</div><div class="stat-value">' + m.overallPercent + '%</div><div class="stat-sub">Toàn bộ nội dung</div></div>' +
           '<div class="stat-card"><div class="stat-label">Lý thuyết</div><div class="stat-value">' + m.readCount + '/' + m.totalLessons + '</div><div class="stat-sub">Bài đã nắm</div></div>' +
-          '<div class="stat-card"><div class="stat-label">Trắc nghiệm PDF</div><div class="stat-value">' + m.mcqCorrectCount + '/' + m.totalMcqs + '</div><div class="stat-sub">Đúng/Sai: ' + m.tfCorrectCount + '/' + m.totalTfs + '</div></div>' +
+          '<div class="stat-card"><div class="stat-label">Trắc nghiệm</div><div class="stat-value">' + m.mcqCorrectCount + '/' + m.totalMcqs + '</div><div class="stat-sub">Đúng/Sai: ' + m.tfCorrectCount + '/' + m.totalTfs + '</div></div>' +
           '<div class="stat-card"><div class="stat-label">Thực hành HTML</div><div class="stat-value">' + m.labsPassedCount + '/' + m.totalLabs + '</div><div class="stat-sub">Bài đạt 100%</div></div>' +
           '<div class="stat-card"><div class="stat-label">Thi thử cao nhất</div><div class="stat-value">' + (m.bestExamScore !== null ? m.bestExamScore.toFixed(2) : '—') + '</div><div class="stat-sub">' + (m.examCount > 0 ? m.examCount + ' lượt đã thi' : 'Chưa làm đề nào') + '</div></div>' +
+          '<div class="stat-card"><div class="stat-label"><span class="live-dot ' + (lastPresenceState.status || 'connecting') + '" id="presence-dot-dash"></span> Đang xem web</div><div class="stat-value live-value" id="presence-online-dash">' + String(lastPresenceState.online || 1) + '</div><div class="stat-sub" id="presence-visits-dash">' + (typeof lastPresenceState.totalVisits === 'number' ? ('Tổng lượt: ' + lastPresenceState.totalVisits.toLocaleString('vi-VN')) : 'Đang tải lượt xem') + '</div></div>' +
         '</section>' +
         '<section class="' + bannerClass + '">' +
           '<div>' +
@@ -386,6 +467,15 @@
     var base = appState.quizType === 'mcq' ? MCQS : TRUE_FALSE;
     if (appState.quizFilter !== 'all') {
       base = base.filter(function (item) { return item.lessonId === appState.quizFilter; });
+    }
+    var qText = (appState.quizSearch || '').trim().toLowerCase();
+    if (qText) {
+      base = base.filter(function (item) {
+        var hay = ((item.prompt || item.stem || '') + ' ' + (item.code || '')).toLowerCase();
+        if (Array.isArray(item.options)) hay += ' ' + item.options.join(' ').toLowerCase();
+        if (Array.isArray(item.statements)) hay += ' ' + item.statements.map(function (s) { return s.text; }).join(' ').toLowerCase();
+        return hay.indexOf(qText) !== -1;
+      });
     }
     if (appState.quizOrder.length === base.length) {
       var map = {};
@@ -540,29 +630,34 @@
       }).join('');
     }
 
+    var emptySearchHtml = list.length === 0
+      ? '<div class="empty-state"><h2>Không tìm thấy câu hỏi phù hợp</h2><p class="muted-text">Thử xoá bớt từ khoá tìm kiếm hoặc đổi bộ lọc bài học.</p></div>'
+      : '';
+
     return (
       '<div class="page-wrap">' +
         '<div class="page-head">' +
           '<div>' +
             '<h1>Luyện trắc nghiệm</h1>' +
-            '<p class="page-subtitle">72 câu trắc nghiệm chuẩn tài liệu ôn tập và 12 câu Đúng/Sai 4 ý theo cấu trúc đề mới.</p>' +
+            '<p class="page-subtitle">' + MCQS.length + ' câu trắc nghiệm nhiều lựa chọn và ' + TRUE_FALSE.length + ' câu Đúng/Sai 4 ý bám sát đề thi cuối kì 1.</p>' +
           '</div>' +
           '<div class="score-pill">' + escapeHtml(scoreText) + '</div>' +
         '</div>' +
         '<div class="toolbar-row">' +
           '<div class="toolbar-group">' +
             '<div class="segmented">' +
-              '<button type="button" class="seg-btn ' + (appState.quizType === 'mcq' ? 'active' : '') + '" data-quiz-type="mcq">Nhiều lựa chọn (72)</button>' +
-              '<button type="button" class="seg-btn ' + (appState.quizType === 'tf' ? 'active' : '') + '" data-quiz-type="tf">Đúng / Sai 4 ý (12)</button>' +
+              '<button type="button" class="seg-btn ' + (appState.quizType === 'mcq' ? 'active' : '') + '" data-quiz-type="mcq">Nhiều lựa chọn (' + MCQS.length + ')</button>' +
+              '<button type="button" class="seg-btn ' + (appState.quizType === 'tf' ? 'active' : '') + '" data-quiz-type="tf">Đúng / Sai 4 ý (' + TRUE_FALSE.length + ')</button>' +
             '</div>' +
             '<select class="select-input" id="quiz-lesson-filter" aria-label="Chọn bài">' + filterOptions + '</select>' +
+            '<input type="search" class="search-input" id="quiz-search-input" placeholder="Tìm nhanh từ khoá, thẻ HTML..." value="' + escapeHtml(appState.quizSearch || '') + '" aria-label="Tìm câu hỏi">' +
           '</div>' +
           '<div class="toolbar-group">' +
             '<button type="button" class="btn btn-outline btn-sm" id="quiz-shuffle-btn">Đảo thứ tự</button>' +
             '<button type="button" class="btn btn-subtle btn-sm" id="quiz-reset-btn">Làm lại lượt này</button>' +
           '</div>' +
         '</div>' +
-        bodyHtml +
+        (emptySearchHtml || bodyHtml) +
       '</div>'
     );
   }
@@ -661,28 +756,54 @@
       );
     }
 
+    var quickSnippets = [
+      { label: '<p>', insert: '<p></p>' },
+      { label: '<h1>', insert: '<h1></h1>' },
+      { label: '<a>', insert: '<a href=""></a>' },
+      { label: '<img>', insert: '<img src="" alt="">' },
+      { label: '<table>', insert: '<table border="1">\n  <tr><th></th></tr>\n  <tr><td></td></tr>\n</table>' },
+      { label: '<tr>', insert: '<tr><td></td></tr>' },
+      { label: '<ol>', insert: '<ol>\n  <li></li>\n</ol>' },
+      { label: '<iframe>', insert: '<iframe name="" src="" width="100%" height="220"></iframe>' },
+      { label: 'style=""', insert: 'style=""' },
+      { label: 'rowspan', insert: 'rowspan="2"' },
+      { label: 'colspan', insert: 'colspan="2"' }
+    ];
+    var quickBarHtml = quickSnippets.map(function (s, idx) {
+      return '<button type="button" class="quick-tag-btn" data-insert-snippet="' + idx + '">' + escapeHtml(s.label) + '</button>';
+    }).join('');
+    appState._quickSnippets = quickSnippets;
+
     return (
       '<div class="page-wrap-wide">' +
         '<div class="page-head">' +
           '<div>' +
             '<h1>Thực hành viết mã HTML</h1>' +
-            '<p class="page-subtitle">10 bài tập bám sát Bài 7 – Bài 11 có chấm tự động từng tiêu chí, kèm khung xem trước trực tiếp.</p>' +
+            '<p class="page-subtitle">' + LABS.length + ' bài tập bám sát Bài 7 – Bài 11 có chấm tự động từng tiêu chí, kèm khung xem trước trực tiếp.</p>' +
           '</div>' +
           '<div class="score-pill">Đã đạt ' + saved.labsPassed.length + ' / ' + LABS.length + ' bài</div>' +
         '</div>' +
         '<div class="tab-strip">' + tabsHtml + '</div>' +
-        '<div class="practice-workspace">' +
+        '<div class="segmented lab-mobile-tabs">' +
+          '<button type="button" class="seg-btn ' + (appState.labMobileTab === 'task' ? 'active' : '') + '" data-lab-mtab="task">Đề bài</button>' +
+          '<button type="button" class="seg-btn ' + (appState.labMobileTab === 'code' ? 'active' : '') + '" data-lab-mtab="code">Viết code</button>' +
+          '<button type="button" class="seg-btn ' + (appState.labMobileTab === 'preview' ? 'active' : '') + '" data-lab-mtab="preview">Xem trước</button>' +
+        '</div>' +
+        '<div class="practice-workspace" id="practice-workspace" data-mobile-tab="' + appState.labMobileTab + '">' +
           '<section class="editor-panel">' +
             '<div class="panel-head">' +
               '<span class="panel-title">Khung soạn mã HTML</span>' +
-              '<span class="muted-text small-text">Phím Tab thụt lề · Ctrl+Enter để kiểm tra</span>' +
+              '<span class="muted-text small-text">Tab thụt lề · Ctrl+Enter kiểm tra</span>' +
             '</div>' +
             briefHtml +
             gradeBannerHtml +
-            '<textarea id="code-editor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Khung nhập mã HTML">' + escapeHtml(currentCode) + '</textarea>' +
-            '<div class="editor-bar">' +
-              barLeftHtml +
-              '<span class="muted-text small-text">Tự lưu nháp trên máy</span>' +
+            '<div class="code-zone">' +
+              '<div class="quick-tags-bar" aria-label="Chèn nhanh thẻ HTML">' + quickBarHtml + '</div>' +
+              '<textarea id="code-editor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Khung nhập mã HTML">' + escapeHtml(currentCode) + '</textarea>' +
+              '<div class="editor-bar">' +
+                barLeftHtml +
+                '<span class="muted-text small-text">Tự lưu nháp trên máy</span>' +
+              '</div>' +
             '</div>' +
           '</section>' +
           '<section class="preview-panel">' +
@@ -704,16 +825,17 @@
   }
 
   function buildNewExam() {
+    // Cấu trúc đề thi thử Cuối kì 1:
+    // Phần I: 24 câu trắc nghiệm (4 câu ngẫu nhiên từ mỗi bài × 6 bài) × 0,25đ = 6,0 điểm
+    // Phần II: 4 câu Đúng/Sai (4 bài khác nhau, mỗi câu 4 ý a, b, c, d) × tối đa 1,0đ = 4,0 điểm
     var pickedMcqs = [];
-    var shuffledLessons = shuffleArray(LESSONS);
-    shuffledLessons.forEach(function (lesson, idx) {
-      var count = idx < 4 ? 5 : 4;
+    LESSONS.forEach(function (lesson) {
       var pool = shuffleArray(MCQS.filter(function (q) { return q.lessonId === lesson.id; }));
-      pickedMcqs = pickedMcqs.concat(pool.slice(0, count));
+      pickedMcqs = pickedMcqs.concat(pool.slice(0, 4));
     });
     pickedMcqs = shuffleArray(pickedMcqs);
 
-    var tfLessons = shuffleArray(LESSONS).slice(0, 3);
+    var tfLessons = shuffleArray(LESSONS).slice(0, 4);
     var pickedTfs = tfLessons.map(function (lesson) {
       var pool = shuffleArray(TRUE_FALSE.filter(function (t) { return t.lessonId === lesson.id; }));
       return pool[0];
@@ -728,6 +850,8 @@
       endsAt: now + 45 * 60 * 1000,
       mcqs: pickedMcqs,
       tfs: pickedTfs,
+      mcqMax: 6,
+      tfMax: 4,
       mcqAnswers: {},
       tfAnswers: {},
       flagged: {},
@@ -801,25 +925,34 @@
     });
 
     var mcqScore = mcqCorrect * 0.25;
+    var mcqMax = Math.round(ex.mcqs.length * 0.25 * 100) / 100;
+    var tfMax = ex.tfs.length;
     var totalScore = Math.round((mcqScore + tfScore) * 100) / 100;
     var spentSec = ex.durationSec - ex.remainingSec;
 
     ex.result = {
       score: totalScore,
       mcqScore: Math.round(mcqScore * 100) / 100,
+      mcqMax: mcqMax,
       mcqCorrect: mcqCorrect,
       mcqTotal: ex.mcqs.length,
       tfScore: Math.round(tfScore * 100) / 100,
+      tfMax: tfMax,
       spentSec: spentSec,
       byLesson: byLesson
     };
     ex.status = 'finished';
+    appState.examPaletteOpen = false;
 
     Storage.addExamResult({
       date: new Date().toISOString(),
       score: totalScore,
       mcqScore: ex.result.mcqScore,
       tfScore: ex.result.tfScore,
+      mcqMax: mcqMax,
+      tfMax: tfMax,
+      mcqTotal: ex.mcqs.length,
+      tfTotal: ex.tfs.length,
       durationSec: spentSec
     });
 
@@ -833,13 +966,15 @@
       var history = Storage.load().examHistory;
       var histRows = history.length
         ? history.map(function (h, i) {
+            var mMax = typeof h.mcqMax === 'number' ? h.mcqMax : 7;
+            var tMax = typeof h.tfMax === 'number' ? h.tfMax : 3;
             return (
               '<tr>' +
                 '<td>#' + (history.length - i) + '</td>' +
                 '<td>' + escapeHtml(formatDateTime(h.date)) + '</td>' +
                 '<td><strong>' + h.score.toFixed(2) + ' / 10</strong></td>' +
-                '<td>' + (h.mcqScore != null ? h.mcqScore.toFixed(2) : '—') + ' / 7.00</td>' +
-                '<td>' + (h.tfScore != null ? h.tfScore.toFixed(2) : '—') + ' / 3.00</td>' +
+                '<td>' + (h.mcqScore != null ? h.mcqScore.toFixed(2) : '—') + ' / ' + mMax.toFixed(2) + '</td>' +
+                '<td>' + (h.tfScore != null ? h.tfScore.toFixed(2) : '—') + ' / ' + tMax.toFixed(2) + '</td>' +
                 '<td>' + formatDuration(h.durationSec || 0) + '</td>' +
               '</tr>'
             );
@@ -850,16 +985,16 @@
         '<div class="page-wrap">' +
           '<div class="page-head">' +
             '<div>' +
-              '<h1>Thi thử Giữa kì 1 (thang 10 điểm)</h1>' +
-              '<p class="page-subtitle">Mô phỏng bài kiểm tra 45 phút với cấu trúc 2 phần theo quy định mới.</p>' +
+              '<h1>Thi thử Cuối kì 1 (thang 10 điểm)</h1>' +
+              '<p class="page-subtitle">Mô phỏng bài kiểm tra 45 phút với cấu trúc chuẩn: 24 câu trắc nghiệm + 4 câu Đúng/Sai.</p>' +
             '</div>' +
           '</div>' +
           '<section class="card">' +
             '<h2 style="margin:0 0 10px;font-size:17px">Cấu trúc đề thi thử</h2>' +
             '<ul class="theory-list">' +
               '<li><strong>Thời gian:</strong> 45 phút, tự động nộp bài khi hết giờ.</li>' +
-              '<li><strong>Phần I (7,0 điểm):</strong> 28 câu trắc nghiệm nhiều lựa chọn (0,25 điểm/câu), lấy ngẫu nhiên cân đều từ 6 bài trong ngân hàng 72 câu.</li>' +
-              '<li><strong>Phần II (3,0 điểm):</strong> 3 câu Đúng/Sai gồm 4 ý a, b, c, d (tối đa 1,0 điểm/câu; đúng 1 ý = 0,1đ, 2 ý = 0,25đ, 3 ý = 0,5đ, 4 ý = 1,0đ).</li>' +
+              '<li><strong>Phần I (6,0 điểm):</strong> 24 câu trắc nghiệm nhiều lựa chọn (0,25 điểm/câu), lấy ngẫu nhiên đều 4 câu/bài từ 6 bài trong ngân hàng ' + MCQS.length + ' câu.</li>' +
+              '<li><strong>Phần II (4,0 điểm):</strong> 4 câu Đúng/Sai, mỗi câu gồm 4 ý a, b, c, d lấy từ ngân hàng ' + TRUE_FALSE.length + ' câu (tối đa 1,0 điểm/câu; đúng 1 ý = 0,1đ, 2 ý = 0,25đ, 3 ý = 0,5đ, 4 ý = 1,0đ).</li>' +
               '<li>Các câu làm sai sau khi nộp bài sẽ tự động lưu vào mục <strong>Câu làm sai</strong> để bạn ôn lại.</li>' +
             '</ul>' +
             '<div style="margin-top:14px">' +
@@ -957,6 +1092,9 @@
         return '<button type="button" class="' + cls + '" data-scroll-to="ex-t-' + idx + '">II.' + (idx + 1) + '</button>';
       }).join('');
 
+      var mcqMaxDisplay = (ex.mcqs.length * 0.25).toFixed(1).replace('.', ',');
+      var tfMaxDisplay = ex.tfs.length.toFixed(1).replace('.', ',');
+
       return (
         '<div class="page-wrap-wide">' +
           '<div class="exam-bar">' +
@@ -965,22 +1103,28 @@
               '<span class="score-pill">Đã làm ' + answeredTotal + ' / ' + totalQ + ' câu</span>' +
             '</div>' +
             '<div class="toolbar-group">' +
+              '<button type="button" class="btn btn-subtle btn-sm mobile-map-btn" id="toggle-exam-map-btn">Bảng câu hỏi</button>' +
               '<button type="button" class="btn btn-outline btn-sm" id="quit-exam-btn">Thoát đề</button>' +
               '<button type="button" class="btn btn-primary btn-sm" id="submit-exam-btn">Nộp bài</button>' +
             '</div>' +
           '</div>' +
+          '<div class="palette-backdrop ' + (appState.examPaletteOpen ? 'open' : '') + '" id="palette-backdrop"></div>' +
           '<div class="exam-layout">' +
             '<div>' +
-              '<h2 class="exam-section-title">Phần I. Trắc nghiệm nhiều lựa chọn (28 câu — 7,0 điểm)</h2>' +
+              '<h2 class="exam-section-title">Phần I. Trắc nghiệm nhiều lựa chọn (' + ex.mcqs.length + ' câu — ' + mcqMaxDisplay + ' điểm)</h2>' +
               part1Html +
-              '<h2 class="exam-section-title" style="margin-top:20px">Phần II. Trắc nghiệm Đúng / Sai (3 câu — 3,0 điểm)</h2>' +
+              '<h2 class="exam-section-title" style="margin-top:20px">Phần II. Trắc nghiệm Đúng / Sai (' + ex.tfs.length + ' câu × 4 ý — ' + tfMaxDisplay + ' điểm)</h2>' +
               part2Html +
             '</div>' +
-            '<aside class="exam-palette">' +
-              '<div class="palette-title">Phiếu câu hỏi (Phần I)</div>' +
+            '<aside class="exam-palette ' + (appState.examPaletteOpen ? 'open' : '') + '" id="exam-palette">' +
+              '<div class="palette-head-mobile">' +
+                '<strong>Bảng câu hỏi</strong>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="close-exam-map-btn">Đóng</button>' +
+              '</div>' +
+              '<div class="palette-title">Phiếu câu hỏi (Phần I · ' + ex.mcqs.length + ' câu)</div>' +
               '<div class="palette-grid">' + pal1 + '</div>' +
-              '<div class="palette-title" style="margin-top:14px">Phần II (Đúng/Sai)</div>' +
-              '<div class="palette-grid">' + pal2 + '</div>' +
+              '<div class="palette-title" style="margin-top:14px">Phần II (Đúng/Sai · ' + ex.tfs.length + ' câu)</div>' +
+              '<div class="palette-grid palette-grid-tf">' + pal2 + '</div>' +
             '</aside>' +
           '</div>' +
         '</div>'
@@ -1042,7 +1186,7 @@
           '<div>' +
             '<div class="muted-text">Kết quả bài thi thử</div>' +
             '<div class="result-score-big ' + (res.score >= 8.5 ? 'good' : '') + '">' + res.score.toFixed(2) + ' / 10 điểm</div>' +
-            '<div class="muted-text small-text" style="margin-top:4px">Phần I: ' + res.mcqScore.toFixed(2) + '/7.00 (' + res.mcqCorrect + '/' + res.mcqTotal + ' câu) · Phần II: ' + res.tfScore.toFixed(2) + '/3.00 · Thời gian: ' + formatDuration(res.spentSec) + '</div>' +
+            '<div class="muted-text small-text" style="margin-top:4px">Phần I: ' + res.mcqScore.toFixed(2) + '/' + (res.mcqMax || 6).toFixed(2) + ' (' + res.mcqCorrect + '/' + res.mcqTotal + ' câu) · Phần II: ' + res.tfScore.toFixed(2) + '/' + (res.tfMax || 4).toFixed(2) + ' · Thời gian: ' + formatDuration(res.spentSec) + '</div>' +
           '</div>' +
           '<div class="toolbar-group">' +
             '<button type="button" class="btn btn-outline" id="exam-go-mistakes-btn">Ôn câu làm sai</button>' +
@@ -1193,6 +1337,40 @@
         appState.quizOrder = [];
         render();
       });
+    }
+
+    var quizSearchEl = document.getElementById('quiz-search-input');
+    if (quizSearchEl) {
+      quizSearchEl.addEventListener('input', function () {
+        var val = this.value;
+        var pos = this.selectionStart;
+        if (searchTimerId) clearTimeout(searchTimerId);
+        searchTimerId = setTimeout(function () {
+          appState.quizSearch = val;
+          appState.quizOrder = [];
+          render();
+          var nextInput = document.getElementById('quiz-search-input');
+          if (nextInput) {
+            nextInput.focus();
+            try { nextInput.setSelectionRange(pos, pos); } catch (_e) {}
+          }
+        }, 180);
+      });
+    }
+
+    var toggleMapBtn = document.getElementById('toggle-exam-map-btn');
+    if (toggleMapBtn) {
+      toggleMapBtn.addEventListener('click', function () {
+        setExamPaletteOpen(!appState.examPaletteOpen);
+      });
+    }
+    var closeMapBtn = document.getElementById('close-exam-map-btn');
+    if (closeMapBtn) {
+      closeMapBtn.addEventListener('click', function () { setExamPaletteOpen(false); });
+    }
+    var palBd = document.getElementById('palette-backdrop');
+    if (palBd) {
+      palBd.addEventListener('click', function () { setExamPaletteOpen(false); });
     }
 
     var editor = document.getElementById('code-editor');
@@ -1492,6 +1670,40 @@
       return;
     }
 
+    var labMtab = btn.getAttribute('data-lab-mtab');
+    if (labMtab) {
+      appState.labMobileTab = labMtab;
+      var wsEl = document.getElementById('practice-workspace');
+      if (wsEl) wsEl.setAttribute('data-mobile-tab', labMtab);
+      var mBtns = document.querySelectorAll('[data-lab-mtab]');
+      for (var mi = 0; mi < mBtns.length; mi++) {
+        mBtns[mi].classList.toggle('active', mBtns[mi].getAttribute('data-lab-mtab') === labMtab);
+      }
+      if (labMtab === 'preview') {
+        var edNow = document.getElementById('code-editor');
+        updateLabPreview(edNow ? edNow.value : getActiveLabCode());
+      }
+      return;
+    }
+
+    var insertSnippetIdx = btn.getAttribute('data-insert-snippet');
+    if (insertSnippetIdx !== null) {
+      var snipObj = (appState._quickSnippets || [])[Number(insertSnippetIdx)];
+      var edEl = document.getElementById('code-editor');
+      if (snipObj && edEl) {
+        var sStart = edEl.selectionStart || 0;
+        var sEnd = edEl.selectionEnd || 0;
+        var before = edEl.value.substring(0, sStart);
+        var after = edEl.value.substring(sEnd);
+        edEl.value = before + snipObj.insert + after;
+        var caret = sStart + snipObj.insert.length;
+        edEl.focus();
+        try { edEl.setSelectionRange(caret, caret); } catch (_e) {}
+        edEl.dispatchEvent(new Event('input'));
+      }
+      return;
+    }
+
     var examMcq = btn.getAttribute('data-exam-mcq');
     if (examMcq && appState.exam && appState.exam.status === 'active') {
       var ep = examMcq.split(':');
@@ -1518,6 +1730,7 @@
 
     var scrollTo = btn.getAttribute('data-scroll-to');
     if (scrollTo) {
+      setExamPaletteOpen(false);
       var target = document.getElementById(scrollTo);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
@@ -1587,7 +1800,7 @@
   }
 
   function initGlobalEvents() {
-    var navItems = document.querySelectorAll('.nav-item');
+    var navItems = document.querySelectorAll('.nav-item, .bottom-nav-item');
     for (var i = 0; i < navItems.length; i++) {
       navItems[i].addEventListener('click', function () {
         var v = this.getAttribute('data-view');
@@ -1598,6 +1811,62 @@
         }
         navigate(v);
       });
+    }
+
+    var collapseBtn = document.getElementById('sidebar-collapse-btn');
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function () {
+        var cur = Storage.loadPrefs();
+        var updated = Storage.savePrefs({ sidebarCollapsed: !cur.sidebarCollapsed });
+        applyAppearance(updated);
+      });
+    }
+
+    var appearanceModal = document.getElementById('appearance-modal');
+    function openAppearanceModal() {
+      closeSidebar();
+      applyAppearance(Storage.loadPrefs());
+      appearanceModal.classList.remove('hidden');
+    }
+    function closeAppearanceModal() {
+      appearanceModal.classList.add('hidden');
+    }
+
+    var openAppBtn = document.getElementById('open-appearance-btn');
+    if (openAppBtn) openAppBtn.addEventListener('click', openAppearanceModal);
+    var mobileThemeBtn = document.getElementById('mobile-theme-btn');
+    if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', openAppearanceModal);
+    var closeAppBtn = document.getElementById('close-appearance-btn');
+    if (closeAppBtn) closeAppBtn.addEventListener('click', closeAppearanceModal);
+    appearanceModal.addEventListener('click', function (e) {
+      if (e.target === appearanceModal) closeAppearanceModal();
+    });
+
+    var themeChoiceBtns = document.querySelectorAll('[data-theme-choice]');
+    for (var ti = 0; ti < themeChoiceBtns.length; ti++) {
+      themeChoiceBtns[ti].addEventListener('click', function () {
+        var updated = Storage.savePrefs({ theme: this.getAttribute('data-theme-choice') });
+        applyAppearance(updated);
+      });
+    }
+    var fontChoiceBtns = document.querySelectorAll('[data-font-choice]');
+    for (var fi = 0; fi < fontChoiceBtns.length; fi++) {
+      fontChoiceBtns[fi].addEventListener('click', function () {
+        var updated = Storage.savePrefs({ fontSize: this.getAttribute('data-font-choice') });
+        applyAppearance(updated);
+      });
+    }
+
+    if (window.matchMedia) {
+      try {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSchemeChange = function () {
+          var p = Storage.loadPrefs();
+          if (p.theme === 'system') applyAppearance(p);
+        };
+        if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSchemeChange);
+        else if (typeof mq.addListener === 'function') mq.addListener(onSchemeChange);
+      } catch (_e) {}
     }
 
     document.getElementById('menu-toggle').addEventListener('click', function () {
@@ -1700,13 +1969,19 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         if (!document.getElementById('confirm-modal').classList.contains('hidden')) closeConfirm();
+        else if (!appearanceModal.classList.contains('hidden')) closeAppearanceModal();
         else if (!backupModal.classList.contains('hidden')) closeBackupModal();
+        else if (appState.examPaletteOpen) setExamPaletteOpen(false);
       }
     });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    applyAppearance(Storage.loadPrefs());
     initGlobalEvents();
     render();
+    if (OnTin.Presence && typeof OnTin.Presence.start === 'function') {
+      OnTin.Presence.start(updatePresenceUi);
+    }
   });
 })();

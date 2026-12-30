@@ -2,6 +2,55 @@ window.OnTin = window.OnTin || {};
 
 (function () {
   var STORAGE_KEY = 'ontin12_state_v1';
+  var PREFS_KEY = 'ontin12_prefs_v1';
+
+  function defaultPrefs() {
+    return {
+      theme: 'system',
+      fontSize: 'md',
+      sidebarCollapsed: false
+    };
+  }
+
+  function sanitizePrefs(raw) {
+    var base = defaultPrefs();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+    if (raw.theme === 'light' || raw.theme === 'dark' || raw.theme === 'sepia' || raw.theme === 'system') {
+      base.theme = raw.theme;
+    }
+    if (raw.fontSize === 'sm' || raw.fontSize === 'md' || raw.fontSize === 'lg') {
+      base.fontSize = raw.fontSize;
+    }
+    if (typeof raw.sidebarCollapsed === 'boolean') {
+      base.sidebarCollapsed = raw.sidebarCollapsed;
+    }
+    return base;
+  }
+
+  function loadPrefs() {
+    try {
+      var raw = localStorage.getItem(PREFS_KEY);
+      if (!raw) return defaultPrefs();
+      return sanitizePrefs(JSON.parse(raw));
+    } catch (_err) {
+      return defaultPrefs();
+    }
+  }
+
+  function savePrefs(patch) {
+    var cur = loadPrefs();
+    var merged = {
+      theme: patch && patch.theme !== undefined ? patch.theme : cur.theme,
+      fontSize: patch && patch.fontSize !== undefined ? patch.fontSize : cur.fontSize,
+      sidebarCollapsed: patch && patch.sidebarCollapsed !== undefined ? patch.sidebarCollapsed : cur.sidebarCollapsed
+    };
+    var clean = sanitizePrefs(merged);
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(clean));
+    } catch (_err) {
+    }
+    return clean;
+  }
 
   function defaultState() {
     return {
@@ -58,8 +107,8 @@ window.OnTin = window.OnTin || {};
       base.examHistory = raw.examHistory.filter(function (entry) {
         if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return false;
         if (!isFiniteInRange(entry.score, 0, 10)) return false;
-        if (entry.mcqScore !== undefined && entry.mcqScore !== null && !isFiniteInRange(entry.mcqScore, 0, 7)) return false;
-        if (entry.tfScore !== undefined && entry.tfScore !== null && !isFiniteInRange(entry.tfScore, 0, 3)) return false;
+        if (entry.mcqScore !== undefined && entry.mcqScore !== null && !isFiniteInRange(entry.mcqScore, 0, 10)) return false;
+        if (entry.tfScore !== undefined && entry.tfScore !== null && !isFiniteInRange(entry.tfScore, 0, 10)) return false;
         if (entry.durationSec !== undefined && entry.durationSec !== null && !isFiniteInRange(entry.durationSec, 0, 86400)) return false;
         return true;
       }).map(function (entry) {
@@ -68,6 +117,10 @@ window.OnTin = window.OnTin || {};
           score: entry.score,
           mcqScore: typeof entry.mcqScore === 'number' ? entry.mcqScore : null,
           tfScore: typeof entry.tfScore === 'number' ? entry.tfScore : null,
+          mcqMax: isFiniteInRange(entry.mcqMax, 1, 10) ? entry.mcqMax : null,
+          tfMax: isFiniteInRange(entry.tfMax, 1, 10) ? entry.tfMax : null,
+          mcqTotal: isFiniteInRange(entry.mcqTotal, 1, 100) ? entry.mcqTotal : null,
+          tfTotal: isFiniteInRange(entry.tfTotal, 1, 20) ? entry.tfTotal : null,
           durationSec: typeof entry.durationSec === 'number' ? entry.durationSec : 0
         };
       }).slice(0, 30);
@@ -255,8 +308,11 @@ window.OnTin = window.OnTin || {};
 
   window.OnTin.Storage = {
     STORAGE_KEY: STORAGE_KEY,
+    PREFS_KEY: PREFS_KEY,
     load: load,
     save: save,
+    loadPrefs: loadPrefs,
+    savePrefs: savePrefs,
     markLessonRead: markLessonRead,
     recordMcq: recordMcq,
     recordTf: recordTf,

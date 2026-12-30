@@ -62,6 +62,25 @@ window.OnTin.LESSONS = [
             ]
           },
           {
+            type: 'table',
+            headers: ['Quy tắc chung (QĐ 874/QĐ-BTTTT)', 'Nội dung cốt lõi cần nhớ'],
+            rows: [
+              ['Tôn trọng, tuân thủ pháp luật', 'Tuân thủ quy định pháp luật Việt Nam; tôn trọng quyền và lợi ích hợp pháp của tổ chức, cá nhân.'],
+              ['Lành mạnh', 'Hành vi, ứng xử trên mạng xã hội phù hợp với giá trị đạo đức, văn hoá, truyền thống tốt đẹp của dân tộc.'],
+              ['An toàn, bảo mật thông tin', 'Tuân thủ các quy định và hướng dẫn về bảo vệ an toàn, bảo mật thông tin cá nhân và tổ chức.'],
+              ['Trách nhiệm', 'Chịu trách nhiệm về các hành vi, ứng xử trên mạng xã hội; phối hợp với cơ quan chức năng xử lí thông tin vi phạm.']
+            ]
+          },
+          {
+            type: 'list',
+            title: 'Cách nhận diện tin giả, phòng tránh lừa đảo & bắt nạt qua mạng',
+            items: [
+              'Kiểm chứng nguồn tin: ưu tiên báo chí chính thống, cổng thông tin cơ quan nhà nước (.gov.vn), trường học (.edu.vn); cảnh giác với tiêu đề giật tít, sai chính tả hoặc kêu gọi chia sẻ gấp.',
+              'Phòng tránh lừa đảo trực tuyến: không bấm vào đường link lạ, không cung cấp mã OTP, mật khẩu hay thông tin căn cước/tài khoản ngân hàng qua tin nhắn hoặc cuộc gọi.',
+              'Khi gặp bắt nạt qua mạng (cyberbullying): không trả đũa bằng lời lẽ xúc phạm; lưu giữ bằng chứng (chụp màn hình), chặn/báo cáo tài khoản vi phạm và chia sẻ với thầy cô, phụ huynh.'
+            ]
+          },
+          {
             type: 'list',
             title: 'Cách ứng xử trong một số tình huống thường gặp',
             items: [
@@ -77,9 +96,11 @@ window.OnTin.LESSONS = [
     ],
     traps: [
       'Bốn khía cạnh nhân văn đúng theo SGK là: Tôn trọng, Lịch sự, Thấu hiểu, Hỗ trợ (hay bị trộn nhầm với bảo mật, kỉ luật, nhanh chóng).',
+      'Bốn quy tắc chung trong QĐ 874/QĐ-BTTTT ngày 17/6/2021 là: Tôn trọng/tuân thủ pháp luật, Lành mạnh, An toàn/bảo mật thông tin, Trách nhiệm.',
       'Internet là không gian mạng lớn nhất, không phải mạng LAN trường học hay mạng điện thoại.',
       'Tin nhắn riêng của bạn bè dù xoá tên hay gửi cho bạn thân vẫn vi phạm quyền riêng tư nếu chưa được sự đồng ý.',
-      'Viết toàn bộ bình luận bằng CHỮ IN HOA trên mạng thường bị xem là quát nạt, thiếu lịch sự.'
+      'Viết toàn bộ bình luận bằng CHỮ IN HOA trên mạng thường bị xem là quát nạt, thiếu lịch sự.',
+      'Khi bị kẻ xấu mạo danh hoặc gửi link nhận thưởng/đòi mã OTP, tuyệt đối không cung cấp thông tin cá nhân và cần báo cáo/chặn ngay.'
     ]
   },
   {
@@ -108,6 +129,14 @@ window.OnTin.LESSONS = [
               'Dòng <!DOCTYPE html> khai báo kiểu tệp HTML cho trình duyệt, không được xem là phần tử HTML.',
               'Chú thích có dạng <!-- nội dung chú thích --> và không hiển thị trên trình duyệt.'
             ]
+          },
+          {
+            type: 'table',
+            headers: ['Cặp khái niệm', 'Đặc điểm phân biệt', 'Ví dụ thường gặp'],
+            rows: [
+              ['Thẻ đôi vs Thẻ đơn', 'Thẻ đôi có thẻ mở và thẻ đóng (</tên>); thẻ đơn không có thẻ đóng và không chứa nội dung con.', 'Đôi: <p>, <h1>, <div>, <a> · Đơn: <br>, <hr>, <img>, <meta>'],
+              ['Khối (block) vs Nội tuyến (inline)', 'Phần tử khối tự xuống dòng mới và chiếm trọn chiều rộng khả dụng; nội tuyến hiển thị liên tiếp trên cùng một dòng.', 'Khối: <div>, <p>, <h1>..<h6>, <table> · Nội tuyến: <span>, <a>, <em>, <strong>, <img>']
+            ]
           }
         ]
       },
@@ -130,6 +159,7 @@ window.OnTin.LESSONS = [
               ['<meta charset="utf-8">', 'Khai báo bảng mã UTF-8 trong <head> để hiển thị đúng tiếng Việt.'],
               ['<title>', 'Tên trang web xuất hiện trên tab và kết quả tìm kiếm; chỉ chứa văn bản thường, không chứa phần tử con.'],
               ['<body>', 'Chứa toàn bộ nội dung hiển thị trên cửa sổ trình duyệt.'],
+              ['<header>, <nav>, <main>, <footer>', 'Các thẻ ngữ nghĩa trong HTML5 giúp chia rõ bố cục đầu trang, thanh điều hướng, nội dung chính và chân trang.'],
               ['<h1>..<h6>, <p>', 'Tiêu đề giảm cấp từ 1 đến 6 và đoạn văn bản.']
             ]
           },
@@ -137,6 +167,17 @@ window.OnTin.LESSONS = [
             type: 'tree',
             title: 'Cây cấu trúc của ví dụ trên (gốc là html)',
             content: 'html\n├── head\n│   ├── meta\n│   └── title\n└── body\n    ├── div\n    │   ├── h1\n    │   ├── p\n    │   ├── hr\n    │   └── p\n    └── p\n        └── em'
+          },
+          {
+            type: 'list',
+            title: 'Cách đếm nhanh quan hệ trên cây phần tử HTML (hay ra thi)',
+            items: [
+              'Trong cây trên: nút gốc (root) là html; html có 2 con trực tiếp là head và body.',
+              'Phần tử div có 4 con trực tiếp (h1, p, hr, p — tính cả thẻ đơn hr).',
+              'Phần tử div và đoạn p thứ hai (chứa em) là hai phần tử anh em (cùng cha body).',
+              'Phần tử em là con trực tiếp của p và là con cháu (descendant) của body và html.',
+              'Tổng số phần tử HTML trong ví dụ trên là 12 (không tính dòng <!DOCTYPE html>).'
+            ]
           }
         ]
       },
@@ -201,7 +242,8 @@ window.OnTin.LESSONS = [
               ['Đánh dấu nổi bật', '<mark>', 'Tô nền vàng nổi bật đoạn chữ.'],
               ['Giảm cỡ chữ', '<small>', 'Hiển thị chữ nhỏ hơn văn bản xung quanh.'],
               ['Chỉ số trên / dưới', '<sup>, <sub>', 'Ví dụ: ax² dùng <sup>2</sup>; H₂O dùng <sub>2</sub>.'],
-              ['Gạch ngang chữ xoá', '<del>', 'Đánh dấu phần chữ đã bị gạch bỏ.']
+              ['Gạch ngang chữ xoá', '<del>', 'Đánh dấu phần chữ đã bị gạch bỏ.'],
+              ['Giữ nguyên định dạng', '<pre>', 'Giữ nguyên toàn bộ dấu cách và xuống dòng (thường dùng hiển thị đoạn mã).']
             ]
           }
         ]
@@ -210,15 +252,27 @@ window.OnTin.LESSONS = [
         heading: '3. Định dạng bằng thuộc tính style và tính kế thừa',
         blocks: [
           {
+            type: 'table',
+            headers: ['Thuộc tính CSS trong style', 'Tác dụng', 'Ví dụ giá trị hợp lệ'],
+            rows: [
+              ['color', 'Đặt màu chữ (tên màu, rgb hoặc mã Hex)', 'red · rgb(255,0,0) · #ff0000'],
+              ['background-color', 'Đặt màu nền cho phần tử', 'yellow · #eff6ff · rgb(240,253,244)'],
+              ['font-family', 'Chọn phông chữ hiển thị', 'Arial · Tahoma · "Times New Roman"'],
+              ['font-size', 'Đặt cỡ chữ', '16px · 120% · large · small'],
+              ['font-weight', 'Đặt độ đậm của chữ', 'bold · normal · 600'],
+              ['text-align', 'Căn lề ngang cho văn bản khối', 'left · center · right · justify'],
+              ['text-decoration', 'Gạch chân / bỏ gạch chân / gạch ngang', 'underline · none · line-through'],
+              ['border', 'Tạo khung viền (độ dày kiểu màu)', '1px solid #1d4ed8']
+            ]
+          },
+          {
             type: 'list',
-            title: 'Các thuộc tính con thường dùng trong style',
+            title: 'Quy tắc viết và tính kế thừa cần nhớ',
             items: [
-              'Màu chữ: color:red hoặc color:rgb(255,0,0).',
-              'Phông chữ: font-family:Tahoma hoặc Arial.',
-              'Cỡ chữ: font-size:15px (hoặc mm, cm, small, medium, large).',
-              'Gạch chân: text-decoration:underline.',
               'Nhiều định dạng trong cùng style ngăn cách bởi dấu chấm phẩy (;), tên và giá trị ngăn cách bởi dấu hai chấm (:).',
-              'Kế thừa định dạng: style khai báo ở phần tử cha áp dụng cho mọi phần tử con bên trong, trừ khi phần tử con khai báo đè lại.'
+              'Ba cách biểu diễn màu sắc hay gặp: tên màu tiếng Anh (blue, red), hàm RGB (rgb(0,0,255) — mỗi kênh từ 0 đến 255) và mã thập lục phân Hex (#0000ff).',
+              'Kế thừa định dạng: style khai báo ở phần tử cha áp dụng cho mọi phần tử con bên trong (vd: color, font-family, font-size), trừ khi phần tử con tự khai báo đè lại (quy tắc của con được ưu tiên).',
+              'Một số thuộc tính như border hoặc background-color không kế thừa xuống phần tử con.'
             ]
           },
           {
@@ -277,17 +331,22 @@ window.OnTin.LESSONS = [
             title: 'Các thẻ và thuộc tính của bảng',
             items: [
               '<table> tạo bảng; <caption> đặt tên bảng (nằm ngay sau <table> và trước <tr> đầu tiên).',
-              '<tr> tạo một hàng; <th> tạo ô tiêu đề (chữ đậm, căn giữa); <td> tạo ô dữ liệu.',
-              'Khung viền: style="border: độ_dày_px kiểu_viền [màu]" với kiểu viền solid, dotted, double hoặc none (màu mặc định là đen); hoặc dùng nhanh border="1" ở thẻ <table>.',
+              'Các thẻ nhóm cấu trúc bảng: <thead> (phần đầu bảng), <tbody> (phần thân dữ liệu), <tfoot> (phần tổng kết cuối bảng).',
+              '<tr> tạo một hàng; <th> tạo ô tiêu đề (chữ đậm, căn giữa); <td> tạo ô dữ liệu (căn trái mặc định).',
+              'Khung viền: style="border: độ_dày_px kiểu_viền [màu]" với kiểu viền solid, dotted, double hoặc none (màu mặc định là đen); hoặc dùng nhanh border="1" ở thẻ <table>. Có thể dùng border-collapse: collapse để gộp hai nét viền kề nhau thành một nét mảnh.',
               'Kích thước: width và height trong style nên dùng theo % thay vì px để thích nghi kích thước màn hình khác nhau.',
-              'Gộp ô: rowspan gộp theo hàng (kéo dài xuống dưới), colspan gộp theo cột (trải ngang). Khi gộp bằng rowspan, các hàng bên dưới bỏ qua cặp <td>/<th> tại vị trí đã bị chiếm.'
+              'Gộp ô: rowspan gộp theo hàng (kéo dài xuống dưới), colspan gộp theo cột (trải ngang). Quy tắc đếm ô: tổng số ô chiếm chỗ trên mỗi hàng luôn bằng nhau — ô có colspan="k" tính bằng k ô; ô có rowspan="r" chiếm sẵn 1 cột ở (r - 1) hàng ngay dưới nên các hàng đó phải bớt đi 1 thẻ <td>/<th>.'
             ]
           },
           {
             type: 'code',
-            label: 'Ví dụ bảng điểm có caption, rowspan và colspan',
+            label: 'Ví dụ bảng điểm có caption, rowspan và colspan (Cuối kì 1)',
             runnable: true,
-            code: '<!DOCTYPE html>\n<html>\n  <head><meta charset="utf-8"><title>Bảng điểm</title></head>\n  <body>\n    <table border="1" style="width:80%">\n      <caption>Bảng điểm giữa kì</caption>\n      <tr>\n        <th rowspan="2">Họ và tên</th>\n        <th colspan="3">Điểm thi</th>\n      </tr>\n      <tr>\n        <td>Toán</td>\n        <td>Vật lí</td>\n        <td>Hoá học</td>\n      </tr>\n      <tr>\n        <td>Nguyễn Văn An</td>\n        <td>9.5</td>\n        <td>9.0</td>\n        <td>10</td>\n      </tr>\n    </table>\n  </body>\n</html>'
+            code: '<!DOCTYPE html>\n<html>\n  <head><meta charset="utf-8"><title>Bảng điểm</title></head>\n  <body>\n    <table border="1" style="width:85%;border-collapse:collapse">\n      <caption>Bảng điểm cuối kì 1</caption>\n      <thead>\n        <tr>\n          <th rowspan="2">Họ và tên</th>\n          <th colspan="3">Điểm thi</th>\n        </tr>\n        <tr>\n          <th>Toán</th>\n          <th>Vật lí</th>\n          <th>Tin học</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td>Nguyễn Văn An</td>\n          <td>9.5</td>\n          <td>9.0</td>\n          <td>10</td>\n        </tr>\n      </tbody>\n    </table>\n  </body>\n</html>'
+          },
+          {
+            type: 'text',
+            content: 'Phân tích số ô ở ví dụ trên (bảng có 4 cột): hàng 1 gồm <th rowspan="2"> (1 cột) + <th colspan="3"> (3 cột) = 4 cột. Hàng 2 chỉ viết 3 thẻ <th> vì cột 1 đã bị ô "Họ và tên" ở hàng 1 chiếm xuống (1 + 3 = 4 cột). Hàng 3 viết đủ 4 thẻ <td>.'
           }
         ]
       }
@@ -339,8 +398,12 @@ window.OnTin.LESSONS = [
               'Liên kết ngoài: dùng đường dẫn tuyệt đối, ví dụ <a href="https://hanhtrangso.nxbgd.vn">Sách điện tử</a>.',
               'Cùng thư mục (từ index.html -> thong_tin.html): href="thong_tin.html".',
               'Vào thư mục con 1 cấp hoặc nhiều cấp (từ index.html): href="bai_tap/bai_tap_1.html" hoặc href="bai_tap/on_tap/bai_tap_on_tap.html".',
-              'Lên thư mục mức trên: dùng ../ để lùi lên 1 cấp (từ bai_tap_1.html -> thong_tin.html viết href="../thong_tin.html"; từ bai_tap_on_tap.html -> index.html viết href="../../index.html").',
+              'Lên thư mục mức trên: dùng ../ để lùi lên 1 cấp (từ bai_tap_1.html -> thong_tin.html viết href="../thong_tin.html"; từ bai_tap_on_tap.html -> index.html viết href="../../index.html"; từ bai_tap_on_tap.html -> images/sun.png viết href="../../images/sun.png").',
+              'Dấu ./ chỉ thư mục hiện tại (ví dụ ./thong_tin.html tương đương thong_tin.html).',
               'Liên kết vị trí khác trong cùng trang: gắn id duy nhất ở đích (vd: <table id="CLBTT">) rồi đặt liên kết <a href="#CLBTT">Xem lịch</a>.',
+              'Liên kết tới một vị trí cụ thể ở TRANG KHÁC: ghép đường dẫn và #id, ví dụ <a href="CLB.html#CLBTT">Lịch CLB Thể thao</a>.',
+              'Mở liên kết ở tab mới: thêm thuộc tính target="_blank".',
+              'Liên kết email và điện thoại: href="mailto:abc@example.com" (mở ứng dụng gửi thư) và href="tel:0912345678" (gọi điện trên thiết bị di động).',
               'Liên kết cho hình ảnh: đặt thẻ <img> nằm bên trong cặp thẻ <a>...</a>.'
             ]
           },
@@ -356,7 +419,8 @@ window.OnTin.LESSONS = [
     traps: [
       'Thẻ tạo liên kết dùng thuộc tính href (KHÔNG phải src như <img> hay <video>).',
       'Khi viết liên kết tới id trong cùng trang, bắt buộc có dấu # ở href (href="#CLBTT"), còn ở phần tử đích chỉ viết id="CLBTT" (không có #).',
-      'Đếm thật kĩ số lần quay lên thư mục cha bằng ../: từ bai_tap/bai_tap_1.html sang thong_tin.html chỉ cần 1 lần ../ (../thong_tin.html), không phải ../../.',
+      'Đếm thật kĩ số lần quay lên thư mục cha bằng ../: từ bai_tap/bai_tap_1.html sang thong_tin.html chỉ cần 1 lần ../ (../thong_tin.html), còn từ bai_tap/on_tap/bai_tap_on_tap.html sang images/sun.png phải lùi 2 cấp (../../images/sun.png).',
+      'Liên kết tới vị trí id ở một trang khác viết href="ten_trang.html#ten_id" (KHÔNG viết dấu # trước tên tệp).',
       'Giá trị id phải duy nhất trong trang để trình duyệt xác định chính xác vị trí cần cuộn tới.'
     ]
   },
@@ -393,14 +457,21 @@ window.OnTin.LESSONS = [
           },
           {
             type: 'table',
-            headers: ['Thuộc tính', 'Áp dụng', 'Tác dụng'],
+            headers: ['Thuộc tính', '<img>', '<video>', '<audio>', '<iframe>'],
             rows: [
-              ['src', '<video>, <audio>', 'Đường dẫn tới tệp video hoặc âm thanh.'],
-              ['width, height', 'Chỉ <video>', 'Kích thước khung phát theo pixel (<audio> không có).'],
-              ['controls', '<video>, <audio>', 'Thuộc tính boolean: hiển thị thanh nút phát, tạm dừng, âm lượng.'],
-              ['autoplay', '<video>, <audio>', 'Thuộc tính boolean: tự phát khi mở trang; Google Chrome thường yêu cầu đi kèm muted.'],
-              ['poster', 'Chỉ <video>', 'Đường dẫn ảnh đại diện hiển thị khi video chưa chạy (<audio> không có).']
+              ['src', 'Có (bắt buộc)', 'Có (hoặc <source>)', 'Có (hoặc <source>)', 'Có'],
+              ['alt', 'Có', 'Không', 'Không', 'Không'],
+              ['width, height', 'Có (px)', 'Có (px)', 'Không', 'Có (px hoặc %)'],
+              ['controls', 'Không', 'Có (boolean)', 'Có (boolean)', 'Không'],
+              ['autoplay / muted', 'Không', 'Có (Chrome cần muted)', 'Có (boolean)', 'Không'],
+              ['loop', 'Không', 'Có (lặp lại)', 'Có (lặp lại)', 'Không'],
+              ['poster', 'Không', 'Có (ảnh đại diện)', 'Không', 'Không'],
+              ['name', 'Không', 'Không', 'Không', 'Có (dùng với target)']
             ]
+          },
+          {
+            type: 'text',
+            content: 'Lưu ý: thuộc tính boolean (controls, autoplay, muted, loop) chỉ cần viết tên thuộc tính trong thẻ mở, không cần gán giá trị. Chiều cao mới khi giữ tỉ lệ ảnh gốc = (Chiều cao gốc × width mới) / Chiều rộng gốc.'
           }
         ]
       },
