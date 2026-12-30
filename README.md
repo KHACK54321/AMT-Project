@@ -1,4 +1,4 @@
-# 📚 LEAK ĐỀ — NỀN TẢNG ÔN THI TRỰC TUYẾN
+# NỀN TẢNG ÔN THI TRỰC TUYẾN
 
 <p align="center">
   <b>🎯 Học tập thông minh – Ôn thi hiệu quả – Sẵn sàng cho mọi kỳ thi!</b>
@@ -12,9 +12,7 @@
 
 ## 🚀 Giới thiệu
 
-**LEAK ĐỀ** là nền tảng ôn thi trực tuyến được xây dựng nhằm giúp học sinh tiếp cận tài liệu học tập, hệ thống kiến thức và luyện tập thông qua các bộ câu hỏi được phân chia theo từng môn học và khối lớp.
-
-Dự án hiện tập trung phát triển nội dung **Tin học 12**, đồng thời hướng đến mở rộng thêm nhiều khối lớp và môn học trong tương lai.
+Hãy biết tới rem nhiều hơn đi dcm
 
 ## 📖 Nội dung hiện tại
 
@@ -38,8 +36,8 @@ Dự án hiện tập trung phát triển nội dung **Tin học 12**, đồng t
 ## 🗺️ Lộ trình phát triển
 
 - [x] Xây dựng ý tưởng dự án.
-- [ ] Hoàn thiện nội dung ôn thi Tin học 12.
-- [ ] Xây dựng hệ thống luyện đề.
+- [x] Hoàn thiện nội dung ôn thi Tin học 12.
+- [x] Xây dựng hệ thống luyện đề.
 - [ ] Bổ sung đáp án và giải thích chi tiết.
 - [ ] Mở rộng Tin học lớp 10 và 11.
 - [ ] Phát triển thêm các môn học khác.
@@ -55,7 +53,7 @@ Dự án hiện tập trung phát triển nội dung **Tin học 12**, đồng t
 
 ## 🛠️ Công nghệ
 
-Thông tin công nghệ sẽ được cập nhật theo quá trình phát triển dự án.
+M có mắt k!
 
 ## 🤝 Đóng góp
 
@@ -67,8 +65,4 @@ Bạn có thể tạo **Issue** hoặc **Pull Request** để cùng cải thiệ
 
 <p align="center">
   ⭐ Nếu thấy dự án hữu ích, đừng quên Star Repository nhé!
-</p>
-
-<p align="center">
-  <b>LEAK ĐỀ — Học chắc kiến thức, tự tin bước vào kỳ thi!</b>
 </p>
